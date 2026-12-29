@@ -16,7 +16,7 @@
     --lilac:#8B5CF6; --lilac-soft:#F1ECFE;
     --card:#FFFFFF; --card-2:#F5F0E8;
     --accent-gradient:linear-gradient(135deg, var(--accent), var(--accent));
-    --hero-bg:#F6F5F1; --hero-line:#E6E7EB; --hero-photo-bg:#E8ECFA; --step-bg:#EDEFFA; --body-soft:#4B4D55; --logo-bg:#FFFFFF; --btn-hover:#EDEDED;
+    --hero-bg:#F6F5F1; --hero-line:#E6E7EB; --hero-photo-bg:#E8ECFA; --step-bg:#EDEFFA; --body-soft:#4B4D55; --logo-bg:#FFFFFF; --btn-hover:#EDEDED; --media-bg:#F2F2F5;
     color-scheme:light;
   }
   [data-theme="dark"]{
@@ -26,7 +26,7 @@
     --lilac:#A99BFF; --lilac-soft:#241F3D;
     --card:#1D1A24; --card-2:#241F30;
     --accent-gradient:linear-gradient(135deg, #8B85F8, #F2789F);
-    --hero-bg:#1E1B2A; --hero-line:var(--line); --hero-photo-bg:#CFCBEA; --step-bg:var(--accent-soft); --body-soft:var(--muted); --logo-bg:#FFFFFF; --btn-hover:var(--line);
+    --hero-bg:#1E1B2A; --hero-line:var(--line); --hero-photo-bg:#CFCBEA; --step-bg:var(--accent-soft); --body-soft:var(--muted); --logo-bg:#FFFFFF; --btn-hover:var(--line); --media-bg:#F2F2F5;
     color-scheme:dark;
   }
   :root{
@@ -214,8 +214,8 @@
     background:var(--card); border:1px solid var(--hero-line); border-radius:var(--radius);
   }
   .proj-card:hover{border-color:var(--accent);}
-  .proj-media{aspect-ratio:4/3; overflow:hidden; background:var(--hero-photo-bg); border-bottom:1px solid var(--hero-line);}
-  .proj-media img{width:100%; height:100%; object-fit:cover; display:block;}
+  .proj-media{aspect-ratio:4/3; padding:16px; overflow:hidden; background:var(--media-bg); border-bottom:1px solid var(--hero-line);}
+  .proj-media img{width:100%; height:100%; object-fit:contain; display:block;} /* siempre completa, sin recortar */
   .proj-body{display:flex; flex-direction:column; flex:1; padding:26px 28px;}
   .proj-card h3{display:flex; gap:8px; font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:700; line-height:1.25;}
   .proj-card h3 span{display:inline-block; color:var(--accent-strong); transition:transform .2s ease;}
@@ -481,7 +481,7 @@
 
   <div class="proj-grid">
     <a class="proj-card scroll-reveal" href="magnettu.html" style="--delay:.15s">
-      <div class="proj-media"><img src="imagenes/magnettu/imagen-proyecto.png" alt="Magnettu: el flujo de creación de perfiles en un portátil y en una ventana superpuesta" loading="lazy" style="object-position:100% 50%"></div>
+      <div class="proj-media"><img src="imagenes/magnettu/imagen-proyecto.png" alt="Magnettu: el flujo de creación de perfiles en un portátil y en una ventana superpuesta" loading="lazy"></div>
       <div class="proj-body">
         <h3>Magnettu <span aria-hidden="true">↗</span></h3>
         <p class="proj-desc">Rediseño del flujo de creación de perfiles: de un modal confuso a un flujo guiado de 3 pasos, prototipado con IA.</p>
@@ -489,7 +489,7 @@
       </div>
     </a>
     <a class="proj-card scroll-reveal" href="rediseno.html" style="--delay:.25s">
-      <div class="proj-media"><img src="imagenes/bumble/portada-bumble-proyecto.png" alt="Rediseño de Bumble: dos móviles con la pantalla de inicio y un chat" loading="lazy" style="object-position:100% 50%"></div>
+      <div class="proj-media"><img src="imagenes/general/bumble-framework.png" alt="Rediseño de Bumble: la landing en un navegador y dos móviles con la pantalla de inicio y un chat" loading="lazy"></div>
       <div class="proj-body">
         <h3>Rediseño de Bumble <span aria-hidden="true">↗</span></h3>
         <p class="proj-desc">Del match visual al match compartido: perfil, match, chat y organización de la cita, a partir de research con usuarios.</p>
