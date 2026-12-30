@@ -108,7 +108,7 @@
   /* Entrada al hacer scroll, la misma que en la home */
   .scroll-reveal{
     opacity:0; transform:translateY(24px);
-    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--delay,0s), transform .7s cubic-bezier(.2,.7,.2,1) var(--delay,0s);
   }
   .scroll-reveal.is-visible{opacity:1; transform:none;}
   @media (prefers-reduced-motion: reduce){
@@ -122,15 +122,25 @@
   }
   p.cs-sub{margin-top:16px; font-size:17px; color:var(--muted);}
 
-  .meta-strip{
-    margin-top:36px;
-    display:flex; flex-direction:column; gap:10px; list-style:none; padding:0;
-  }
-  .meta-strip li{position:relative; padding-left:16px; font-family:'IBM Plex Sans', sans-serif; font-size:13.5px; color:var(--ink);}
-  .meta-strip li::before{content:"•"; position:absolute; left:0; color:var(--muted);}
-  .meta-strip strong{font-family:'IBM Plex Mono', monospace; font-weight:500; color:var(--muted); font-size:12px; margin-right:4px;}
+  /* CABECERA: ficha, scope y resultados */
+  .card-sm{padding:16px 18px; border-radius:16px;} /* variante pequeña de .card */
+  .meta-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr); gap:12px; margin-top:var(--space-xl);}
+  .meta-grid dt{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+  .meta-grid dd{font-size:15px; line-height:1.45; font-weight:500; color:var(--ink);}
 
-  .cs-divider{border:none; border-top:1px solid var(--line); margin-top:28px;}
+  .chips{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--space-sm);}
+  .chips li{padding:6px 14px; border:1px solid var(--line); border-radius:100px; background:var(--card); font-size:13.5px; line-height:1.5; color:var(--ink);}
+
+  .result-cards{list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:var(--space-lg);}
+  .result-cards li{display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.5; color:var(--ink);}
+  .result-cards svg{flex-shrink:0; margin-top:2px; color:var(--accent);}
+
+  @media (max-width:760px){
+    .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:var(--space-lg);}
+    .result-cards{grid-template-columns:minmax(0,1fr); gap:10px;}
+  }
+
+  .cs-divider{border:none; border-top:1px solid var(--line); margin:var(--space-xl) 0;}
 
   .prose{max-width:64ch; font-size:16px; color:var(--ink);}
   .prose + .prose{margin-top:14px;}
@@ -144,19 +154,6 @@
   .prose-list li::marker{color:var(--muted);}
   .prose-list strong{font-weight:600;}
   .prose-list.prose-wide{max-width:none;}
-
-  .impact-list{list-style:none; margin:28px 0 var(--space-2xl); padding:0; max-width:64ch;}
-  .impact-list li{position:relative; padding-left:24px; font-size:16px; line-height:1.6; color:var(--ink); margin-bottom:12px;}
-  .impact-list li:last-child{margin-bottom:0;}
-  .impact-list li::before{
-    content:""; position:absolute; left:0; top:5px; width:14px; height:14px;
-    background-color:var(--coral);
-    -webkit-mask-image:url('imagenes/icons/bullets.svg'); mask-image:url('imagenes/icons/bullets.svg');
-    -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-    -webkit-mask-position:center; mask-position:center;
-    -webkit-mask-size:contain; mask-size:contain;
-  }
-  [data-theme="dark"] .impact-list li::before{background-color:#fff;}
 
   .phase-title{margin:112px 0 0; text-align:center;}
   .phase-title .phase-label{letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px;}
@@ -280,27 +277,32 @@
 </div>
 
 <main>
-  <div class="cs-cover scroll-reveal">
-    <div class="cs-cover-text">
+  <div class="cs-cover">
+    <div class="cs-cover-text scroll-reveal">
       <span class="cs-tag label">Case study · En producción</span>
       <h1 class="cs-title">De un modal confuso a un flujo guiado</h1>
       <p class="cs-sub">Rediseño de la creación de perfiles en Magnettu, prototipado de forma interactiva con IA.</p>
-      <ul class="meta-strip">
-        <li><strong>Rol:</strong>Product Designer</li>
-        <li><strong>Empresa:</strong>Magnettu</li>
-        <li><strong>Herramientas:</strong>Figma, Claude</li>
-        <li><strong>Scope:</strong>Research → Arquitectura del flujo → Diseño de interacción → Definición de timelines de diseño → Traspaso a desarrollo</li>
-        <li><strong>Equipo:</strong>1 CPO · 2 Developers · 1 Product Designer</li>
-      </ul>
-      <div class="cs-divider"></div>
     </div>
+    <dl class="meta-grid">
+      <div class="card card-sm scroll-reveal" style="--delay:0.10s"><dt>Rol</dt><dd>Product Designer</dd></div>
+      <div class="card card-sm scroll-reveal" style="--delay:0.16s"><dt>Empresa</dt><dd>Magnettu</dd></div>
+      <div class="card card-sm scroll-reveal" style="--delay:0.22s"><dt>Herramientas</dt><dd>Figma, Claude</dd></div>
+      <div class="card card-sm scroll-reveal" style="--delay:0.28s"><dt>Equipo</dt><dd>1 CPO · 2 Developers · 1 Product Designer</dd></div>
+    </dl>
+    <ul class="chips scroll-reveal" style="--delay:.3s" aria-label="Scope">
+      <li>1. Research</li>
+      <li>2. Arquitectura del flujo</li>
+      <li>3. Diseño de interacción</li>
+      <li>4. Timelines de diseño</li>
+      <li>5. Traspaso a desarrollo</li>
+    </ul>
+    <ul class="result-cards">
+      <li class="card card-sm scroll-reveal" style="--delay:0.00s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Reduje el flujo de un modal confuso a 3 pasos guiados</span></li>
+      <li class="card card-sm scroll-reveal" style="--delay:0.06s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Automaticé la conexión de LinkedIn con una sola pregunta nueva</span></li>
+      <li class="card card-sm scroll-reveal" style="--delay:0.12s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Prototipé con IA en vez de maquetar pantalla por pantalla</span></li>
+    </ul>
+    <div class="cs-divider"></div>
   </div>
-
-  <ul class="impact-list scroll-reveal">
-    <li>Reduje el flujo de un modal confuso a 3 pasos guiados</li>
-    <li>Automaticé la conexión de LinkedIn con una sola pregunta nueva</li>
-    <li>Prototipé con IA en vez de maquetar pantalla por pantalla</li>
-  </ul>
 
   <p class="prose prose-wide scroll-reveal">Este case study tiene dos fases: primero, el rediseño completo del flujo de creación de perfiles. Después, un detalle más pequeño pero igual de importante, el modal que resuelve cómo se conecta LinkedIn.</p>
 
@@ -527,7 +529,7 @@
 
           <div class="onboard-card" id="ctxA-card">
             <div id="ctxA-form-content">
-              <h1>Hola, Mar Rojas</h1>
+              <h2>Hola, Mar Rojas</h2>
               <p class="subtitle" id="ctxA-intro-text">Has sido invitado a unirte a Magnettu. Para completar tu perfil, por favor vincula tu cuenta de LinkedIn.</p>
 
               <div class="field-block" id="ctxA-url-block">
@@ -597,7 +599,7 @@
 
         <div class="overlay" id="ctxB-overlay">
           <div class="modal">
-            <h1>Hola, Mar Rojas</h1>
+            <h2>Hola, Mar Rojas</h2>
             <p class="subtitle" id="ctxB-intro-text">Has sido invitado a unirte a Magnettu. Para completar tu perfil, por favor vincula tu cuenta de LinkedIn.</p>
 
             <div class="field-block" id="ctxB-url-block">
@@ -672,7 +674,7 @@
     #ctxA-root .brand-header .logo-circle{width:28px; height:28px; border-radius:50%; background:var(--deepblue-900); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:14px;}
     #ctxA-root .brand-header .logo-text{font-weight:700; font-size:18px; color:var(--deepblue-900);}
     #ctxA-root .onboard-card{background:var(--bg-paper); border-radius:var(--ctxA-radius-lg); box-shadow:0 1px 8px rgba(0,0,0,0.12); border:1px solid var(--divider); padding:32px; min-height:360px;}
-    #ctxA-root .onboard-card h1{font-size:24px; font-weight:700; margin:0 0 8px;}
+    #ctxA-root .onboard-card h2{font-size:24px; font-weight:700; margin:0 0 8px;}
     #ctxA-root .onboard-card .subtitle{font-size:14px; font-weight:500; line-height:1.43; color:var(--text-secondary); margin:0 0 24px;}
     #ctxA-root .field-block{margin-bottom:20px;}
     #ctxA-root .field-label{font-size:12px; font-weight:700; display:block; margin-bottom:6px; color:#6E7794;}
@@ -718,7 +720,7 @@
     #ctxB-root .fake-card{background:var(--bg-paper); border:1px solid var(--divider); border-radius:8px; height:200px;}
     #ctxB-root .overlay{position:absolute; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:10;}
     #ctxB-root .modal{background:var(--bg-paper); border-radius:var(--ctxB-radius-lg); box-shadow:0 3px 14px rgba(0,0,0,0.12), 0 8px 10px rgba(0,0,0,0.14), 0 5px 5px rgba(0,0,0,0.20); padding:32px; width:480px; max-width:90vw;}
-    #ctxB-root .modal h1{font-size:24px; font-weight:700; margin:0 0 8px;}
+    #ctxB-root .modal h2{font-size:24px; font-weight:700; margin:0 0 8px;}
     #ctxB-root .modal .subtitle{font-size:14px; font-weight:500; line-height:1.43; color:var(--text-secondary); margin:0 0 24px;}
     #ctxB-root .field-block{margin-bottom:20px;}
     #ctxB-root .field-label{font-size:12px; font-weight:700; display:block; margin-bottom:6px; color:#6E7794;}
