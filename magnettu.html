@@ -234,8 +234,7 @@
   }
 
   .proto-note{margin-top:12px; font-size:12.5px; font-style:italic; color:var(--muted);}
-  .figma-flow-link{display:inline-block; margin-top:14px; font-size:14px; color:var(--accent-strong); text-decoration:none;}
-  .figma-flow-link:hover{text-decoration:underline;}
+  .proto-note + .phase-title{margin-top:var(--space-2xl);} /* mismo espacio que entre las demás secciones */
 
   .key-question{margin:var(--space-md) 0; padding:clamp(36px,6vw,64px) clamp(22px,6vw,64px); text-align:center; background:var(--accent-soft); border-radius:32px;}
   .key-question .label{background:var(--card);}
@@ -524,10 +523,7 @@
     <img class="scroll-reveal" style="--delay:0.16s" src="imagenes/magnettu/prototipo-3-permisos.webp" width="1000" height="616" alt="Prototipo, paso 3, tabla de permisos por perfil" loading="lazy" decoding="async">
     <img class="scroll-reveal" style="--delay:0.24s" src="imagenes/magnettu/prototipo-4-creados.webp" width="1000" height="617" alt="Prototipo, pantalla final con la confirmación de perfiles creados" loading="lazy" decoding="async">
   </div>
-  <div class="scroll-reveal">
-    <p class="proto-note">Representación del diseño, no una réplica exacta del producto real.</p>
-    <a class="figma-flow-link" href="https://embed.figma.com/board/V4UmllxwljmYSoiPVQsFC7/Untitled?node-id=1-2&embed-host=share" target="_blank">Ver el diagrama completo del flujo en Figma →</a>
-  </div>
+  <p class="proto-note scroll-reveal">Representación del diseño, no una réplica exacta del producto real.</p>
 
   <div class="phase-title scroll-reveal">
     <span class="phase-label label">Fase 2</span>
