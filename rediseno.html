@@ -327,10 +327,10 @@
   .decision-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
   .decision-grid .decision{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; margin:0; padding:20px;}
   .decision-grid .label{justify-self:start; align-self:start; margin-bottom:14px;}
-  .decision-grid .shot-frame{margin:0 0 18px; padding:8px; border-radius:14px;}
-  .shot-fit{aspect-ratio:16/9;} /* misma proporción para todas, con la imagen entera y centrada */
-  .shot-fit .zoom-btn{height:100%;}
-  .shot-fit img{width:100%; height:100%; object-fit:contain;}
+  .decision-grid .shot-frame{align-self:start; margin:0 0 18px; padding:8px; border-radius:14px;}
+  .shot-fit{position:relative; aspect-ratio:16/9; overflow:hidden;} /* la altura sale solo del ancho: la imagen va por encima y no puede estirarla */
+  .shot-fit .zoom-btn, .shot-fit img{position:absolute; inset:0; width:100%; height:100%;}
+  .shot-fit img{object-fit:contain;}
   .decision-grid .card-text{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm);}
   .decision-grid .principle{padding:12px 14px;}
   .decision-grid .zoom-icon{width:22px; height:22px; right:3px; bottom:3px;}
@@ -338,12 +338,16 @@
   @supports not (grid-template-rows:subgrid){ /* respaldo: alturas mínimas y principio pegado abajo */
     .decision-grid .decision{display:flex; flex-direction:column; grid-row:auto;}
     .decision-grid .label{align-self:flex-start;}
+    .decision-grid .shot-frame{align-self:stretch;}
     .decision-grid .principle{margin-top:auto;}
     @media (min-width:601px){
       .decision-grid .card-title{min-height:2.6em;}
       .decision-grid .card-text{min-height:6em; margin-bottom:var(--space-sm);}
       .decision-grid.cols-3 .card-text{min-height:9em;}
+      .decision-grid .principle{min-height:115px;}
+      .decision-grid.cols-3 .principle{min-height:160px;}
     }
+    @media (min-width:601px) and (max-width:700px){.decision-grid .card-title{min-height:3.9em;}}
   }
   @media (max-width:900px){
     .decision-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -355,7 +359,7 @@
 
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
-  /* PROTOTIPO: una sola tarjeta, imagen de borde a borde y datos de Pedro */
+  /* PROTOTIPO: una sola tarjeta, imagen de borde a borde y datos de Pablo */
   .proto{display:grid; grid-template-columns:45% minmax(0,1fr); padding:0; overflow:hidden;}
   .proto-media{position:relative;} /* la altura la marca el texto, sea cual sea la proporción de la imagen */
   .proto-media img{
@@ -757,7 +761,7 @@
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 6</span>
     <div class="shot-frame">
-      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="1600" height="1013" alt="Los tres botones de respuesta al plan" loading="lazy" decoding="async"></div>
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="1600" height="1011" alt="Los tres botones de respuesta al plan" loading="lazy" decoding="async"></div>
     </div>
     <h5 class="card-title">Copy del tercer botón, de “Ahora no” a “Prefiero seguir hablando”</h5>
     <p class="card-text">Varios testers interpretaron “Ahora no” como un rechazo, alguno llegó a pensar que borraría el chat.</p>
@@ -816,9 +820,9 @@
 
   <h3 class="section-title scroll-reveal">Prueba el prototipo final</h3>
   <div class="card proto scroll-reveal">
-    <div class="proto-media"><img src="imagenes/bumble/ligeras/bumble-mockup-prototipo.webp" width="1600" height="1657" alt="Mockup del prototipo en móvil" loading="lazy"></div>
+    <div class="proto-media"><img src="imagenes/bumble/ligeras/bumble-mockup-prototipo.webp" width="1400" height="1531" alt="Mockup del prototipo en móvil" loading="lazy"></div>
     <div class="proto-info">
-      <h4 class="card-title">Conoce a Pedro</h4>
+      <h4 class="card-title">Conoce a Pablo</h4>
       <dl>
         <div>
           <dt>Sobre él</dt>
