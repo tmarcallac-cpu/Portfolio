@@ -277,17 +277,19 @@
   @media (max-width:760px){.duo, .duo.duo-even, .trio{grid-template-columns:minmax(0,1fr);}}
 
   /* MAPA DEL MODAL: título, líneas en árbol y dos tarjetas de color */
-  .modal-map{--map-gap:var(--space-sm); margin-top:var(--space-xl);}
-  .map-title{margin-bottom:12px; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:400; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; text-align:center; color:var(--accent-strong);}
+  .modal-map{--map-gap:10px; margin-top:var(--space-sm);}
+  .map-title{margin-bottom:6px; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:400; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; text-align:center; color:var(--accent-strong);}
   .map-trunk, .map-bar, .map-drop{display:block; background:var(--line);}
-  .map-trunk, .map-drop{width:2px; height:24px; margin:0 auto; flex-shrink:0;}
+  .map-trunk{width:2px; height:10px; margin:0 auto;}
   .map-bar{height:2px; margin:0 calc((100% - var(--map-gap)) / 4 - 1px);} /* del centro de una tarjeta al de la otra */
   .map-branches{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--map-gap);}
   .map-branch{display:flex; flex-direction:column; --tone:var(--lav); --tone-soft:var(--lav-soft);}
   .map-branch.teal{--tone:var(--teal); --tone-soft:var(--teal-soft);}
-  .map-drop{background:var(--tone);}
-  .map-branch .card{flex:1; border-color:var(--tone); background:var(--tone-soft);}
-  .map-label{display:block; margin-bottom:var(--space-sm); font-family:'IBM Plex Mono', monospace; font-size:12px; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; color:var(--tone);}
+  .map-drop{width:2px; height:14px; margin:0 auto; flex-shrink:0; background:var(--tone);}
+  .map-card{flex:1; display:flex; flex-direction:column; gap:2px; padding:10px 14px; border:1px solid var(--tone); border-radius:12px; background:var(--tone-soft);}
+  .map-label{font-family:'IBM Plex Mono', monospace; font-size:11px; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; color:var(--tone);}
+  .map-card h4{font-family:'Space Grotesk', sans-serif; font-size:15px; font-weight:600; line-height:1.3; color:var(--ink);}
+  .map-card p{font-size:13px; line-height:1.5; color:var(--muted);}
   @media (max-width:760px){ /* una columna: la línea baja del título y enlaza las dos tarjetas */
     .map-trunk, .map-bar{display:none;}
     .map-branches{grid-template-columns:minmax(0,1fr); gap:0;}
@@ -552,18 +554,18 @@
     <div class="map-branches">
       <div class="map-branch scroll-reveal" style="--delay:.1s">
         <span class="map-drop" aria-hidden="true"></span>
-        <div class="card">
+        <div class="map-card">
           <span class="map-label">Por email</span>
-          <h4 class="card-title">Sin sesión iniciada</h4>
-          <p class="card-text">LinkedIn es obligatorio, sin opción de posponer.</p>
+          <h4>Sin sesión iniciada</h4>
+          <p>LinkedIn es obligatorio, sin opción de posponer.</p>
         </div>
       </div>
       <div class="map-branch teal scroll-reveal" style="--delay:.2s">
         <span class="map-drop" aria-hidden="true"></span>
-        <div class="card">
+        <div class="map-card">
           <span class="map-label">Dentro de Magnettu</span>
-          <h4 class="card-title">Con sesión activa</h4>
-          <p class="card-text">Aparece como modal flotante y se puede posponer.</p>
+          <h4>Con sesión activa</h4>
+          <p>Aparece como modal flotante y se puede posponer.</p>
         </div>
       </div>
     </div>
