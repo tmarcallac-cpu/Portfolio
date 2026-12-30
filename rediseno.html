@@ -11,47 +11,60 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root, [data-theme="light"]{
-    color-scheme: light;
-    --bg:#FAFAFC; --dot:#E4E4EC; --ink:#15161A; --muted:#63636D;
-    --line:#E4E4EA; --accent:#6B7FD1; --accent-soft:#E8ECFA;
+    --bg:#FAFAFC; --dot:#E4E4EC; --ink:#15161A; --muted:#63636D; --muted-soft:#ABABB6;
+    --line:#E4E4EA; --accent:#6B7FD1; --accent-soft:#E8ECFA; --accent-strong:#4A5FE8;
     --coral:#FF6B5C; --coral-soft:#FFEDEA; --mint:#189873; --mint-soft:#E8FBF4;
-    --card:#FFFFFF; color-scheme:light;
+    --coral-ink:#B23A2C; --coral-line:#FAD0CA; --mint-ink:#0E6B50; --mint-line:#BFEBDC;
+    --bar-1:#7385D8; --bar-2:#4A5BB5; --bar-3:#E95B4C; /* barras del embudo */
+    --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); --shot-bg:#E9ECF8; --step-bg:#EDEFFA; color-scheme:light;
   }
   [data-theme="dark"]{
-    --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4;
-    --line:#2E2A38; --accent:#8B85F8; --accent-soft:#262242;
+    --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4; --muted-soft:#6E6A7D;
+    --line:#2E2A38; --accent:#8B85F8; --accent-soft:#262242; --accent-strong:var(--accent);
     --coral:#FF7A6C; --coral-soft:#3A241F; --mint:#22C08E; --mint-soft:#173029;
-    --card:#1D1A24; color-scheme:dark;
+    --coral-ink:#FF9D92; --coral-line:#5C352D; --mint-ink:#4FD8AC; --mint-line:#24503F;
+    --bar-1:#9A94FA; --bar-2:#6C64DC; --bar-3:#FF7A6C;
+    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); --step-bg:var(--accent-soft); color-scheme:dark;
   }
-  :root{--radius:5px; --maxw:1000px;}
+  :root{
+    --radius:22px; --radius-img:14px; --maxw:900px;
+    --card-pad:32px;
+
+    /* Escala de espaciado — base 8px */
+    --space-xs:8px;   /* elementos muy pegados: gaps internos pequeños */
+    --space-sm:16px;  /* dentro de un mismo bloque */
+    --space-md:24px;  /* un bloque al siguiente */
+    --space-lg:32px;  /* separación notable entre grupos */
+    --space-xl:40px;  /* columnas lado a lado (grid/flex de dos columnas) */
+    --space-2xl:72px; /* espacio antes de cada título de sección */
+  }
+  @media (max-width:760px){:root{--card-pad:22px; --space-2xl:52px;}}
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:96px;}
   body{
     background:radial-gradient(var(--dot) 1px, transparent 1px) 0 0/24px 24px, var(--bg);
     color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;
   }
   @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
   a{color:inherit;}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
 
+  /* BARRA SUPERIOR flotante */
   header.top{
-    padding:14px 22px;
-    display:flex; justify-content:space-between; align-items:center; font-family:'IBM Plex Mono', monospace; font-size:13px;
-    position:absolute; top:18px; left:50%; transform:translateX(-50%); z-index:10;
-    width:calc(100% - 40px); max-width:var(--maxw);
-    box-sizing:border-box; border-radius:16px;
-    background:rgba(255,255,255,.15);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:100;
+    width:calc(100% - 32px); max-width:var(--maxw); padding:10px 12px 10px 20px;
+    display:flex; justify-content:space-between; align-items:center; font-size:13px;
+    background:var(--bar-bg); border:1px solid var(--line); border-radius:var(--radius);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   }
-  [data-theme="dark"] header.top{background:rgba(0,0,0,.25);}
-  header.top a.back{color:#fff; text-decoration:none; text-shadow:0 1px 4px rgba(0,0,0,.55);}
-  header.top a.back:hover{opacity:.8;}
-  header.top .header-right span{color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.55);}
-  .header-right{display:flex; align-items:center; gap:16px;}
+  header.top a.back{padding:4px 0; color:var(--muted); text-decoration:none; transition:.15s;}
+  header.top a.back:hover{color:var(--ink);}
+  .header-right{display:flex; align-items:center; gap:14px;}
+  .header-right span{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:16px;}
   .theme-toggle{
     display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
-    width:34px; height:34px; border-radius:50%; border:1px solid var(--line);
-    background:var(--card); color:var(--ink); cursor:pointer; transition:.2s ease; padding:0;
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line);
+    background:transparent; color:var(--ink); cursor:pointer; transition:.2s ease; padding:0;
   }
   .theme-toggle:hover{border-color:var(--accent); color:var(--accent);}
   .theme-toggle svg{display:block;}
@@ -60,45 +73,92 @@
   [data-theme="dark"] .theme-toggle .icon-sun{display:block;}
   [data-theme="light"] .theme-toggle .icon-moon{display:block;}
 
-  main{max-width:var(--maxw); margin:0 auto; padding:20px 24px 100px;}
+  /* COLUMNA DE CONTENIDO: 900px de texto más el margen lateral */
+  main{max-width:calc(var(--maxw) + 48px); margin:0 auto; padding:0 24px 100px;}
 
-  .hero-banner{width:100%; height:420px; overflow:hidden; position:relative;}
-  .hero-banner img{width:100%; height:100%; object-fit:cover; object-position:center; display:block;}
-  .hero-banner::before{
-    content:''; position:absolute; top:0; left:0; right:0; height:150px;
-    background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
-    z-index:5; pointer-events:none;
+  /* CABECERA a todo el ancho, fundida con el fondo */
+  .hero-banner{width:100%; height:clamp(260px, 36vw, 520px); overflow:hidden; position:relative;}
+  .hero-banner img{width:100%; height:calc(100% - 2px); /* evita una línea en el borde inferior */ object-fit:cover; object-position:center; display:block;}
+  .hero-banner::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:60%;
+    background:linear-gradient(to top, var(--bg), transparent); pointer-events:none;
   }
-  @media (max-width:760px){
-    .hero-banner{height:auto; aspect-ratio:2400/675; background:var(--bg);}
-    .hero-banner img{object-fit:contain;}
+  .cs-cover{padding-top:var(--space-lg);}
+
+  /* ===== PIEZAS REUTILIZABLES ===== */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:var(--card-pad);
+  }
+  .label{ /* etiqueta pequeña */
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:12px; line-height:1.5; color:var(--accent-strong);
+    background:var(--accent-soft); padding:5px 12px; border-radius:100px;
   }
 
-  .cs-cover{
-    background:var(--bg); padding:40px 0 0; margin-top:8px;
+  /* Entrada al hacer scroll, la misma que en la home */
+  .scroll-reveal{
+    opacity:0; transform:translateY(24px);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--delay,0s), transform .7s cubic-bezier(.2,.7,.2,1) var(--delay,0s);
   }
-  @media (max-width:760px){
-    .cs-cover{padding:28px 0 0;}
+  .scroll-reveal.is-visible{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .scroll-reveal{opacity:1; transform:none; transition:none;}
   }
 
-  .cs-tag{
-    display:inline-flex; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent);
-    background:var(--accent-soft); padding:5px 12px; border-radius:100px; margin-bottom:20px;
-  }
+  .cs-tag{margin-bottom:20px;}
   h1.cs-title{
-    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(30px,4.6vw,44px); line-height:1.12;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(32px,5.4vw,54px); line-height:1.06; letter-spacing:-0.03em; text-wrap:balance;
   }
-  p.cs-sub{margin-top:14px; font-size:16.5px; color:var(--muted);}
+  p.cs-sub{margin-top:16px; font-size:17px; color:var(--muted);}
 
-  .meta-strip{
-    margin-top:36px;
-    display:flex; flex-direction:column; gap:10px; list-style:none; padding:0;
+  /* CABECERA: ficha, proceso y resultados */
+  .card-sm{padding:16px 18px; border-radius:16px;} /* variante pequeña de .card */
+  .meta-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:var(--space-xl);}
+  .meta-grid dt{font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+  .meta-grid dd{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); font-weight:500; color:var(--ink);}
+
+  /* PROCESO: mismas clases que "Mi proceso de diseño" en la home, aquí con los cinco pasos en una fila */
+  .process-block{margin-top:var(--space-xl);}
+  .process-label{margin-bottom:var(--space-md); font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:400; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted);}
+  .process{ /* cinco pasos a partes iguales, siempre a la vista */
+    --circle:68px; --gap:16px;
+    list-style:none; position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--gap);
   }
-  .meta-strip li{position:relative; padding-left:16px; font-family:'IBM Plex Sans', sans-serif; font-size:13.5px; color:var(--ink);}
-  .meta-strip li::before{content:"•"; position:absolute; left:0; color:var(--muted);}
-  .meta-strip strong{font-family:'IBM Plex Mono', monospace; font-weight:500; color:var(--muted); font-size:12px; margin-right:4px;}
+  .process::before{ /* línea punteada: del centro del primer círculo al del último */
+    content:''; position:absolute; top:calc(var(--circle) / 2 - 1px);
+    left:calc((100% - 4 * var(--gap)) / 10); right:calc((100% - 4 * var(--gap)) / 10);
+    border-top:2px dotted var(--line);
+  }
+  .process-step{position:relative; min-width:0; text-align:center;}
+  .process-icon{
+    position:relative; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-sm);
+    width:var(--circle); height:var(--circle); border-radius:50%; background:var(--step-bg); color:var(--accent-strong);
+  }
+  .process-num{display:block; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-strong); margin-bottom:4px;}
+  .process-step h3{font-family:'Space Grotesk', sans-serif; font-size:15px; font-weight:700; line-height:1.3; margin-bottom:6px;}
+  .process-step p{font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted);}
+  @media (max-width:760px){.process-block{margin-top:var(--space-lg);}}
+  @media (max-width:600px){ /* dos columnas, con el quinto paso centrado */
+    .process{grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px var(--gap);}
+    .process::before{display:none;}
+    .process-step:last-child{grid-column:1 / -1; justify-self:center; width:calc((100% - var(--gap)) / 2);}
+  }
 
-  .cs-divider{border:none; border-top:1px solid var(--line); margin-top:28px;}
+  .result-cards{list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:var(--space-lg);}
+  .result-cards li{display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.5; color:var(--ink);}
+  .result-cards svg{flex-shrink:0; margin-top:2px; color:var(--accent);}
+
+  @media (max-width:760px){
+    .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:var(--space-lg);}
+    .result-cards{grid-template-columns:minmax(0,1fr); gap:10px;}
+  }
+
+  .cs-divider{border:none; border-top:1px solid var(--line); margin:var(--space-xl) 0;}
+
+  main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
+
+  /* ===== RESTO DE LA PÁGINA, estilo anterior, se rediseña en los próximos pasos ===== */
+  .problem-statement, .research-card, .doc-link, .callout, .miro-wrap{--radius:5px;}
 
   h3.sub-h{font-family:'Space Grotesk', sans-serif; font-size:19px; margin:44px 0 12px;}
   .prose{font-size:15.5px; color:var(--ink);}
@@ -115,19 +175,6 @@
   .prose-list li::marker{color:var(--muted);}
   .prose-list strong{font-weight:600;}
   .prose-list.prose-wide{max-width:none;}
-
-  .impact-list{list-style:none; margin:28px 0 44px; padding:0;}
-  .impact-list li{position:relative; padding-left:24px; font-size:16px; line-height:1.6; color:var(--ink); margin-bottom:12px;}
-  .impact-list li:last-child{margin-bottom:0;}
-  .impact-list li::before{
-    content:""; position:absolute; left:0; top:5px; width:14px; height:14px;
-    background-color:var(--coral);
-    -webkit-mask-image:url('imagenes/icons/bullets.svg'); mask-image:url('imagenes/icons/bullets.svg');
-    -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-    -webkit-mask-position:center; mask-position:center;
-    -webkit-mask-size:contain; mask-size:contain;
-  }
-  [data-theme="dark"] .impact-list li::before{background-color:#fff;}
 
   .phase-title{margin:64px 0 8px; text-align:center;}
   .phase-title .phase-label{
@@ -269,6 +316,7 @@
   }
   .nextproj a{text-decoration:none; color:var(--accent);}
 </style>
+<link rel="stylesheet" href="tipografia.css">
 <script>
   (function(){
     var saved = localStorage.getItem('theme');
@@ -278,45 +326,79 @@
 </head>
 <body>
 
+<header class="top">
+  <a class="back" href="index.html">← Volver</a>
+  <div class="header-right">
+    <span>Tatiana</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro">
+      <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
 <div class="hero-banner">
-  <img src="imagenes/bumble/portada-bumble-proyecto.png" alt="Imagen de portada — Rediseño de Bumble">
-  <header class="top">
-    <a class="back" href="index.html">← Volver</a>
-    <div class="header-right">
-      <span>Tatiana</span>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro">
-        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-    </div>
-  </header>
+  <img src="imagenes/bumble/ligeras/portada-bumble-proyecto.webp" width="1920" height="540" alt="Imagen de portada — Rediseño de Bumble">
 </div>
 
 <main>
   <div class="cs-cover">
-    <div class="cs-cover-text">
-      <span class="cs-tag">Case study · Finalizado</span>
-      <h1 class="cs-title">Rediseño de Bumble: del match visual al match compartido</h1>
+    <div class="cs-cover-text scroll-reveal">
+      <span class="cs-tag label">Case study · Finalizado</span>
+      <h1 class="cs-title">Rediseño de Bumble, del match visual al match compartido</h1>
       <p class="cs-sub">Rediseño completo del perfil, el match, el chat y la organización de la cita en Bumble, a partir de research directo con usuarios.</p>
-      <ul class="meta-strip">
-        <li><strong>Rol:</strong>Product Designer</li>
-        <li><strong>Herramientas:</strong>Miro, Figma, IA</li>
-        <li><strong>Scope:</strong>Research → Journey map → Wireframes → Prototipo de media fidelidad → Test de usabilidad</li>
-      </ul>
-      <div class="cs-divider"></div>
     </div>
+    <dl class="meta-grid">
+      <div class="card card-sm scroll-reveal" style="--delay:0.10s"><dt>Rol</dt><dd>Product Designer</dd></div>
+      <div class="card card-sm scroll-reveal" style="--delay:0.16s"><dt>Herramientas</dt><dd>Miro, Figma, IA</dd></div>
+    </dl>
+    <div class="process-block scroll-reveal" style="--delay:.3s">
+      <h2 class="process-label">Proceso en este proyecto</h2>
+      <ol class="process">
+        <li class="process-step">
+          <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+          <span class="process-num">01</span>
+          <h3>Research</h3>
+          <p>3 entrevistas, 2 con hombres y 1 con una mujer.</p>
+        </li>
+        <li class="process-step">
+          <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.5h8.5a3.25 3.25 0 0 0 0-6.5h-9a3.25 3.25 0 0 1 0-6.5H16"/></svg></div>
+          <span class="process-num">02</span>
+          <h3>Journey map</h3>
+          <p>El recorrido actual, con los puntos de fricción.</p>
+        </li>
+        <li class="process-step">
+          <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20z"/><path d="M14.5 6l3.5 3.5"/></svg></div>
+          <span class="process-num">03</span>
+          <h3>Wireframes</h3>
+          <p>Primeras versiones a mano del perfil y del chat.</p>
+        </li>
+        <li class="process-step">
+          <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9L11 4z"/><path d="M19 3v4M17 5h4M19 17v4M17 19h4"/></svg></div>
+          <span class="process-num">04</span>
+          <h3>Prototipo de media fidelidad</h3>
+          <p>Prototipo interactivo en HTML, construido con IA.</p>
+        </li>
+        <li class="process-step">
+          <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6A6.5 6.5 0 0 1 21.5 20"/></svg></div>
+          <span class="process-num">05</span>
+          <h3>Test de usabilidad</h3>
+          <p>Sesiones con usuarios y 2 finales sobre el diseño iterado.</p>
+        </li>
+      </ol>
+    </div>
+    <ul class="result-cards">
+      <li class="card card-sm scroll-reveal" style="--delay:0.00s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Rediseñé el perfil para que el match también dependa de afinidad de planes, no solo de fotos</span></li>
+      <li class="card card-sm scroll-reveal" style="--delay:0.06s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Convertí la organización de la cita en algo compartido, no una carga de una sola persona</span></li>
+      <li class="card card-sm scroll-reveal" style="--delay:0.12s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Validé el concepto con entrevistas reales antes de diseñar cualquier pantalla</span></li>
+    </ul>
+    <div class="cs-divider"></div>
   </div>
-
-  <ul class="impact-list">
-    <li>Rediseñé el perfil para que el match también dependa de afinidad de planes, no solo de fotos.</li>
-    <li>Convertí la organización de la cita en algo compartido, no una carga de una sola persona.</li>
-    <li>Validé el concepto con entrevistas reales antes de diseñar cualquier pantalla.</li>
-  </ul>
 
   <div class="phase-title">
     <span class="phase-label">Research y diseño</span>
@@ -521,7 +603,7 @@
   <h3 class="sub-h">Test de usabilidad</h3>
   <p class="prose">Para testear esto con usuarios reales, construí un prototipo interactivo en HTML con ayuda de IA, no una pieza de producción, sino una herramienta rápida para poder observar cómo navegaba la gente de verdad. Tiene algunos fallos visuales y de flujo, priorizar velocidad de iteración sobre acabado fue una decisión consciente para poder testear antes.</p>
 
-  <img src="imagenes/bumble/imagen-bumble-test.png" alt="Test de usabilidad — prototipo interactivo" style="width:100%; height:auto; object-fit:contain; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/imagen-bumble-test.webp" width="1600" height="853" alt="Test de usabilidad — prototipo interactivo" style="width:100%; height:auto; object-fit:contain; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
   <p class="miro-note">Prototipo interactivo construido con IA para el test de usabilidad.</p>
 
   <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Hallazgos</h4>
@@ -540,7 +622,7 @@
   <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Fase 1 — Perfil y descubrimiento</h4>
 
   <p class="prose"><strong>1. Buscador de planes dentro del modal de novedad</strong><br>Al abrir Bumble, con cuenta ya creada, aparece un modal de novedad con un botón "Ver cómo funciona", que despliega las opciones, incluyendo el buscador de planes.</p>
-  <img src="imagenes/bumble/bumble-desicion1.png" alt="Modal de novedad y buscador de planes" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion1.webp" width="2400" height="1060" alt="Modal de novedad y buscador de planes" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <p class="prose"><strong>2. Posición del banner "Match de plan"</strong></p>
   <ul class="prose" style="padding-left:20px; margin-bottom:12px;">
@@ -553,14 +635,14 @@
     <span class="callout-label">Principio aplicado</span>
     Antes de mover un elemento de sitio, hay que descartar que el problema sea de jerarquía visual (contraste, peso, color) y no de posición. Mover algo sin resolver su jerarquía repite el mismo fallo en otro lugar, como pasó aquí entre la primera y la segunda versión.
   </div>
-  <img src="imagenes/bumble/bumble-desicion2.png" alt="Comparativa de las 3 posiciones del banner Match de plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion2.webp" width="2400" height="1178" alt="Comparativa de las 3 posiciones del banner Match de plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <p class="prose"><strong>3. Card "Match de plan" dentro del perfil</strong><br>No existía en la primera ni en la segunda versión, se añadió en la tercera al observar, en los tests, que la gente sí se detenía a mirar el perfil completo antes de decidir.</p>
   <div class="callout">
     <span class="callout-label">Principio aplicado</span>
     Cuando un mensaje clave depende de que el usuario lo vea en un único punto del recorrido, conviene reforzarlo en más de un momento del flujo, no confiar todo a un solo elemento. Aquí, el perfil actúa como una segunda oportunidad de comunicar la coincidencia, sin duplicar esfuerzo de diseño.
   </div>
-  <img src="imagenes/bumble/bumble-desicion3.png" alt="Card de match de plan dentro del perfil" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion3.webp" width="2400" height="898" alt="Card de match de plan dentro del perfil" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Fase 2 — Chat</h4>
 
@@ -574,24 +656,24 @@
     <span class="callout-label">Principio aplicado</span>
     El timing de una interacción puede ser tan importante como su contenido. Una misma función, propuesta en el momento equivocado del recorrido, se percibe como invasiva, aunque el diseño visual sea idéntico.
   </div>
-  <img src="imagenes/bumble/bumble-desicion4.png" alt="Chat con el banner y el modal de plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion4.webp" width="2400" height="1000" alt="Chat con el banner y el modal de plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <p class="prose"><strong>5. Modal tipo bottom sheet, no pantalla completa</strong><br>Sigue el patrón visual que ya tiene Bumble para sus propios modales, priorizando la consistencia con la app existente sobre una solución de diseño propia.</p>
-  <img src="imagenes/bumble/bumble-desicion5.png" alt="Modal tipo bottom sheet" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion5.webp" width="2400" height="1083" alt="Modal tipo bottom sheet" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <p class="prose"><strong>6. Cambio de copy del tercer botón, de "Ahora no" a "Prefiero seguir hablando"</strong><br>A raíz del test, varios testers interpretaron "Ahora no" como un rechazo, alguno llegó a pensar que eso borraría el chat.</p>
   <div class="callout">
     <span class="callout-label">Principio aplicado</span>
     El copy de una opción negativa comunica tanto como su función. Dos botones pueden tener exactamente el mismo comportamiento técnico y transmitir cosas completamente distintas según las palabras elegidas.
   </div>
-  <img src="imagenes/bumble/bumble-desicion6.png" alt="Los tres botones de respuesta al plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="2400" height="1340" alt="Los tres botones de respuesta al plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <p class="prose"><strong>7. Confirmación de match mutuo dentro del chat</strong><br>No existía en las primeras versiones. En los tests, la gente no se daba cuenta de que, tras el "me apunto" de ambos, ya podían organizar el plan libremente.</p>
   <div class="callout">
     <span class="callout-label">Principio aplicado</span>
     Un sistema silencioso, donde no se notifica un "no", solo funciona si el "sí" mutuo es igual de explícito. Si el silencio es la norma en todo el flujo, el usuario no distingue entre "no ha pasado nada todavía" y "ya podéis avanzar", hace falta una señal positiva clara para romper esa ambigüedad.
   </div>
-  <img src="imagenes/bumble/bumble-desicion7.png" alt="Confirmación de match mutuo dentro del chat" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <img src="imagenes/bumble/ligeras/bumble-desicion7.webp" width="2400" height="1112" alt="Confirmación de match mutuo dentro del chat" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
 
   <h3 class="sub-h">UI</h3>
 
@@ -601,11 +683,11 @@
     <span class="callout-label">Principio aplicado</span>
     Cuando un elemento necesita comunicar un estado, el color de marca no siempre es la mejor herramienta, porque compite con sus otros usos (CTA, badges). Un color semántico dedicado evita esa ambigüedad.
   </div>
-  <img src="imagenes/bumble/bumble-desicionColor.png" alt="Escala de verdes explorada, con los dos tonos finales seleccionados" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;">
+  <img src="imagenes/bumble/ligeras/bumble-desicionColor.webp" width="2400" height="1127" alt="Escala de verdes explorada, con los dos tonos finales seleccionados" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;" loading="lazy">
 
   <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">2. Tipografía</h4>
   <p class="prose">Bumble Sans, la tipografía de la marca, es un asset privado. Elegí Poppins como alternativa pública, no por parecido superficial, sino por compartir la misma geometría redondeada que le da su personalidad cercana.</p>
-  <img src="imagenes/bumble/bumble-desicionFuente.png" alt="Comparativa tipográfica y elección de Poppins como alternativa" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;">
+  <img src="imagenes/bumble/ligeras/bumble-desicionFuente.webp" width="2400" height="1127" alt="Comparativa tipográfica y elección de Poppins como alternativa" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;" loading="lazy">
 
   <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">3. Design system y componentes</h4>
   <p class="prose">En vez de partir de un kit genérico, construí los componentes específicos de este rediseño, el banner de match, los chips de planes, y los estados del modal de doble opt-in.</p>
@@ -613,7 +695,7 @@
     <span class="callout-label">Principio aplicado</span>
     Un design system documenta el criterio detrás de cada decisión repetible, no solo estilos. Cada estado tiene una razón de ser propia, no heredada de un patrón ajeno.
   </div>
-  <img src="imagenes/bumble/bumble-designSytem.png" alt="Librería de componentes del rediseño" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;">
+  <img src="imagenes/bumble/ligeras/bumble-designSytem.webp" width="2400" height="1615" alt="Librería de componentes del rediseño" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;" loading="lazy">
 
   <h3 class="sub-h">Prueba el prototipo final</h3>
 
@@ -652,12 +734,12 @@
   </style>
 
   <div class="proto-showcase">
-    <img class="proto-mockup-full" src="imagenes/bumble/bumble-mockup-prototipo.png" alt="Mockup del prototipo en móvil">
+    <img class="proto-mockup-full" src="imagenes/bumble/ligeras/bumble-mockup-prototipo.webp" width="1600" height="1657" alt="Mockup del prototipo en móvil" loading="lazy">
 
     <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin-bottom:10px; color:#15161A;">Conoce a Pedro</h4>
     <div class="proto-row">
       <div class="proto-photo-col">
-        <img src="imagenes/bumble/bumble-Image-person1.png" alt="Pedro, 25">
+        <img src="imagenes/bumble/ligeras/bumble-Image-person1.webp" width="1312" height="2016" alt="Pedro, 25" loading="lazy">
       </div>
       <div class="proto-mid-col">
         <div class="proto-card">
@@ -718,6 +800,25 @@
     var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
+})();
+</script>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.scroll-reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.05, rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){ observer.observe(el); });
 })();
 </script>
 
