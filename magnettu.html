@@ -15,7 +15,7 @@
     --coral:#FF6B5C; --coral-soft:#FFEDEA; --mint:#189873; --mint-soft:#E8FBF4;
     --coral-ink:#B23A2C; --coral-line:#FAD0CA; --mint-ink:#0E6B50; --mint-line:#BFEBDC;
     --bar-1:#7385D8; --bar-2:#4A5BB5; --bar-3:#E95B4C; /* barras del embudo */
-    --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); color-scheme:light;
+    --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); --shot-bg:#E9ECF8; color-scheme:light;
   }
   [data-theme="dark"]{
     --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4; --muted-soft:#6E6A7D;
@@ -23,7 +23,7 @@
     --coral:#FF7A6C; --coral-soft:#3A241F; --mint:#22C08E; --mint-soft:#173029;
     --coral-ink:#FF9D92; --coral-line:#5C352D; --mint-ink:#4FD8AC; --mint-line:#24503F;
     --bar-1:#9A94FA; --bar-2:#6C64DC; --bar-3:#FF7A6C;
-    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); color-scheme:dark;
+    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); color-scheme:dark;
   }
   :root{
     --radius:22px; --radius-img:14px; --maxw:900px;
@@ -169,28 +169,26 @@
   .img-slot.filled{border-style:solid; padding:0; overflow:hidden;}
   .img-slot.filled img{width:100%; height:auto; display:block;}
 
-  .evo-timeline{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-md); margin-top:var(--space-md);}
-  @media (max-width:760px){.evo-timeline{grid-template-columns:minmax(0,1fr); gap:var(--space-sm);}}
-  .evo-item{display:flex; flex-direction:column;}
-  .evo-item h4{font-family:'Space Grotesk', sans-serif; font-size:19px; line-height:1.3; margin-bottom:8px;}
-  .evo-item p{color:var(--muted); font-size:15px;}
-  .v-version{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-strong); margin-bottom:8px;}
-  .v-version.fail{color:var(--coral-ink);}
-
-  .evo-item .note{margin-top:var(--space-md);}
-  .why-list{margin:6px 0 0; padding-left:18px; list-style:disc;}
-  .why-list li{margin-bottom:8px;}
-  .why-list li:last-child{margin-bottom:0;}
-
-  .redesign-row{display:flex; gap:var(--space-xl); align-items:center;}
-  .redesign-row.align-top{align-items:flex-start;}
-  .redesign-text{flex:1; min-width:280px;}
-  .redesign-img{flex:0 1 400px; width:100%; max-width:420px;}
-  .redesign-img img{width:100%; height:auto; object-fit:contain; display:block; border-radius:var(--radius-img);}
-  @media (max-width:700px){
-    .redesign-row{flex-direction:column; gap:24px;}
-    .redesign-img{max-width:none;}
+  /* VERSIONES DEL FLUJO */
+  .versions{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-sm);}
+  .version{display:flex; flex-direction:column; align-items:flex-start; padding:20px;}
+  .shot{
+    display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:4/3; padding:12px; margin:var(--space-sm) 0;
+    background:var(--shot-bg); border:1px solid var(--line); border-radius:var(--radius-img);
   }
+  .shot img{display:block; width:100%; height:100%; object-fit:contain;} /* siempre completa, sin recortar */
+  .version-title{font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:700; line-height:1.3; margin-bottom:var(--space-sm);}
+  .version .note{width:100%; margin-top:auto;}
+  .note strong{font-weight:600;}
+  .note-fail strong{color:var(--coral-ink);}
+  .note-change strong{color:var(--mint-ink);}
+  @media (max-width:760px){.versions{grid-template-columns:minmax(0,1fr);}}
+
+  .key-question{margin:var(--space-md) 0; padding:clamp(36px,6vw,64px) clamp(22px,6vw,64px); text-align:center; background:var(--accent-soft); border-radius:32px;}
+  .key-question .label{background:var(--card);}
+  .key-question-title{margin:18px 0 14px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(28px,5vw,46px); line-height:1.1; letter-spacing:-0.02em; text-wrap:balance;}
+  .key-question p{max-width:54ch; margin:0 auto; font-size:16.5px; color:var(--ink);}
+  .shot-full{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius);}
 
   .redesign-stack{display:flex; flex-direction:column; gap:var(--space-lg);}
   .redesign-stack-img{width:100%;}
@@ -239,13 +237,6 @@
   .stat-note{margin-top:var(--space-sm); font-style:italic; font-size:12.5px; line-height:1.5; color:var(--muted);}
   @media (prefers-reduced-motion: reduce){.funnel-bar{width:var(--w); transition:none;}}
   @media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr);}}
-
-  .callout{
-    border:1px solid var(--accent); background:var(--accent-soft); padding:20px 22px; border-radius:var(--radius);
-    margin:28px 0; font-size:14.5px;
-  }
-  .callout .callout-label{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:8px;}
-  .callout.callout-quote{background:var(--accent-soft); border:none; text-align:center; font-size:17px; padding:28px 24px;}
 
   .nextproj{
     margin-top:70px; padding-top:28px; border-top:1px solid var(--line);
@@ -344,50 +335,35 @@
     </div>
   </div>
 
-  <h3 class="section-title scroll-reveal">Evolución del flujo, y por qué cada versión se quedaba corta</h3>
-  <p class="prose prose-wide scroll-reveal">A partir de ese research, el flujo de creación de perfiles pasó por varias versiones:</p>
-
-  <div class="evo-wrap scroll-reveal">
-    <div class="evo-timeline">
-      <div class="evo-item card">
-        <div class="v-version">V1</div>
-        <h4>4 tabs: nombre, objetivos, LinkedIn y permisos</h4>
-        <p>El flujo pedía nombre de la marca, objetivos, conectar LinkedIn (opcional) e invitar usuarios con permisos, todo dividido en 4 pestañas.</p>
-        <div class="note note-fail">
-          <b>Por qué no era suficiente:</b>
-          <ul class="why-list">
-            <li>No se entendía cuándo había que meter el email del propietario de la marca.</li>
-            <li>Muchos managers decían "lo haré después" y se olvidaban, dejando el perfil a medio configurar.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="evo-item card">
-        <div class="v-version fail">V2</div>
-        <h4>Todo en un solo modal, con reorganización de fondo</h4>
-        <p>Nombre del perfil, URL de LinkedIn obligatoria y permisos, todo en una sola pantalla. También reorganicé la estructura: "marcas" pasó a llamarse "perfiles personales", y personales, empresa y grupos quedaron cada uno en su propia sección.</p>
-        <div class="note note-fail">
-          <b>Por qué falló:</b>
-          <ul class="why-list">
-            <li>Seguía sin entenderse por qué pedíamos cierta información.</li>
-            <li>Algunos no querían añadir 50 marcas de golpe.</li>
-            <li>Al ser la URL de LinkedIn obligatoria, muchos managers acababan pidiéndonos a nosotros mismos que creáramos los perfiles.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <h2 class="section-title scroll-reveal">Tres versiones, un aprendizaje</h2>
+  <div class="versions">
+    <article class="version card scroll-reveal" style="--delay:0.0s">
+      <span class="label label-caps">V1</span>
+      <div class="shot"><img src="imagenes/magnettu/flujo-v1.webp" width="1100" height="712" alt="Primera versión del flujo, un modal con pestañas que pide el nombre y el objetivo de la marca" loading="lazy" decoding="async"></div>
+      <h3 class="version-title">4 tabs, nombre, objetivos, LinkedIn y permisos</h3>
+      <p class="note note-fail"><strong>Por qué falló,</strong> no se entendía cuándo meter el email del propietario y muchos managers dejaban el perfil a medias.</p>
+    </article>
+    <article class="version card scroll-reveal" style="--delay:0.1s">
+      <span class="label label-caps">V2</span>
+      <div class="shot"><img src="imagenes/magnettu/flujo-v2.webp" width="1100" height="618" alt="Segunda versión del flujo, un solo modal con nombre, LinkedIn, método de acceso, email y permisos en la misma fila" loading="lazy" decoding="async"></div>
+      <h3 class="version-title">Todo en un solo modal, con reorganización de fondo</h3>
+      <p class="note note-fail"><strong>Por qué falló,</strong> seguía sin entenderse por qué pedíamos cada dato, y la URL de LinkedIn obligatoria hacía que nos pidieran crear los perfiles.</p>
+    </article>
+    <article class="version card scroll-reveal" style="--delay:0.2s">
+      <span class="label label-caps">Final</span>
+      <div class="shot"><img src="imagenes/magnettu/flujo-final.webp" width="1100" height="477" alt="Versión final del flujo, con los pasos Perfiles, Acceso y Permisos a la izquierda y el primer paso abierto" loading="lazy" decoding="async"></div>
+      <h3 class="version-title">3 pasos guiados que explican el porqué</h3>
+      <p class="note note-change"><strong>Qué cambió,</strong> cada dato se pide con su motivo, no solo con su campo.</p>
+    </article>
   </div>
 
-  <h3 class="section-title scroll-reveal">Mi rediseño</h3>
-  <div class="redesign-stack scroll-reveal">
-    <div class="redesign-stack-text">
-      <p class="prose prose-wide">Rediseñé el flujo en 3 pasos separados en lugar de un único modal, con el objetivo de que la persona entendiera por qué se le pedía cada dato, no solo qué dato rellenar.</p>
-      <div class="callout callout-quote">
-        <p><strong><em>La pregunta clave del rediseño:</em></strong> <em>¿quién va a conectar LinkedIn?</em></p>
-      </div>
-      <p class="prose prose-wide">Resolvía un problema concreto: los managers pedían a los propietarios que conectaran su cuenta, pero se olvidaban porque implicaba entrar en Magnettu. Ahora, si el manager elige "la conecta el propietario", este recibe un email de invitación automático, sin ese paso manual.</p>
-    </div>
-    <div class="redesign-stack-img"><img src="imagenes/magnettu/mi-rediseño.png" alt="Mi rediseño — flujo en 3 pasos separados"></div>
+  <div class="key-question scroll-reveal">
+    <span class="label label-caps">La pregunta clave del rediseño</span>
+    <h3 class="key-question-title">¿Quién va a conectar LinkedIn?</h3>
+    <p>Si el manager elige "la conecta el propietario", este recibe un email de invitación automático, sin ese paso manual.</p>
   </div>
+
+  <img class="shot-full scroll-reveal" src="imagenes/magnettu/mi-rediseño.png" width="2000" height="1136" alt="Modal &quot;¿Qué perfiles vas a gestionar?&quot; sobre la plataforma de Magnettu, primer paso de la versión final del flujo" loading="lazy" decoding="async">
 
   <h3 class="section-title scroll-reveal">Cómo fue evolucionando</h3>
   <p class="prose prose-wide scroll-reveal">Algunas de las decisiones de este rediseño no son evidentes solo mirando las pantallas, así que las desgloso una por una.</p>
