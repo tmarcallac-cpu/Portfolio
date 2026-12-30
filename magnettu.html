@@ -14,6 +14,7 @@
     --line:#E4E4EA; --accent:#6B7FD1; --accent-soft:#E8ECFA; --accent-strong:#4A5FE8;
     --coral:#FF6B5C; --coral-soft:#FFEDEA; --mint:#189873; --mint-soft:#E8FBF4;
     --coral-ink:#B23A2C; --coral-line:#FAD0CA; --mint-ink:#0E6B50; --mint-line:#BFEBDC;
+    --bar-1:#7385D8; --bar-2:#4A5BB5; --bar-3:#E95B4C; /* barras del embudo */
     --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); color-scheme:light;
   }
   [data-theme="dark"]{
@@ -21,6 +22,7 @@
     --line:#2E2A38; --accent:#8B85F8; --accent-soft:#262242; --accent-strong:var(--accent);
     --coral:#FF7A6C; --coral-soft:#3A241F; --mint:#22C08E; --mint-soft:#173029;
     --coral-ink:#FF9D92; --coral-line:#5C352D; --mint-ink:#4FD8AC; --mint-line:#24503F;
+    --bar-1:#9A94FA; --bar-2:#6C64DC; --bar-3:#FF7A6C;
     --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); color-scheme:dark;
   }
   :root{
@@ -213,26 +215,30 @@
     .result-compare{max-width:420px;}
   }
 
-  .problem-row{display:flex; gap:var(--space-xl); align-items:flex-start; margin-top:var(--space-2xl);}
-  .problem-text{flex:1; min-width:280px;}
-  .problem-text .section-title{margin-top:0;}
-  .problem-stats{
-    flex:0 1 380px; width:100%; max-width:420px; display:flex; flex-direction:column; gap:20px;
-  }
-  .stat-number{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:32px; color:var(--ink); line-height:1.1;}
-  .stat-caption{margin-top:6px; font-size:13px; color:var(--muted);}
-  .funnel{display:flex; flex-direction:column; gap:var(--space-xs);}
-  .funnel-row{display:flex; flex-direction:column; gap:6px;}
-  .funnel-label{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--muted);}
-  .funnel-bar{height:34px; border-radius:10px;}
-  .funnel-bar.b1{width:100%; background:var(--accent);}
-  .funnel-bar.b2{width:62%; background:var(--accent); opacity:.75;}
-  .funnel-bar.b3{width:34%; background:var(--coral);}
-  .stat-note{font-style:italic; font-size:12px; color:var(--muted); margin:0;}
-  @media (max-width:700px){
-    .problem-row{flex-direction:column; gap:24px;}
-    .problem-stats{max-width:none; flex-basis:auto;}
-  }
+  /* CONTEXTO Y PROBLEMA: filas de dos tarjetas, la primera más ancha */
+  .cs-cover + .phase-title{margin-top:64px;}
+  .duo{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:var(--space-sm); margin-top:var(--space-sm);}
+  .phase-title + .duo{margin-top:var(--space-xl);}
+  .duo .label{margin-bottom:var(--space-sm);}
+  .card-title{font-family:'Space Grotesk', sans-serif; font-size:clamp(20px,2.6vw,24px); font-weight:700; line-height:1.25; letter-spacing:-0.01em; margin-bottom:12px;}
+  .card-text{font-size:16px; color:var(--muted);}
+  .card-text strong{font-weight:600; color:var(--ink);}
+  .label-caps{letter-spacing:.06em; text-transform:uppercase;}
+
+  .stat-card{display:flex; flex-direction:column; justify-content:center;}
+  .stat-number{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(48px,6.4vw,64px); letter-spacing:-0.03em; color:var(--ink); line-height:1;}
+  .stat-caption{margin-top:12px; font-size:15px; line-height:1.5; color:var(--muted);}
+
+  .funnel{display:flex; flex-direction:column; gap:14px;}
+  .funnel-label{display:block; margin-bottom:6px; font-size:13.5px; line-height:1.4; color:var(--ink);}
+  .funnel-bar{width:0; height:26px; border-radius:8px; transition:width 1s cubic-bezier(.2,.7,.2,1) var(--delay,0s);} /* crecen al entrar en pantalla */
+  .funnel.is-visible .funnel-bar{width:var(--w);}
+  .funnel-bar.b1{--w:100%; --delay:.15s; background:var(--bar-1);}
+  .funnel-bar.b2{--w:62%; --delay:.3s; background:var(--bar-2);}
+  .funnel-bar.b3{--w:34%; --delay:.45s; background:var(--bar-3);}
+  .stat-note{margin-top:var(--space-sm); font-style:italic; font-size:12.5px; line-height:1.5; color:var(--muted);}
+  @media (prefers-reduced-motion: reduce){.funnel-bar{width:var(--w); transition:none;}}
+  @media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr);}}
 
   .callout{
     border:1px solid var(--accent); background:var(--accent-soft); padding:20px 22px; border-radius:var(--radius);
@@ -304,48 +310,37 @@
     <div class="cs-divider"></div>
   </div>
 
-  <p class="prose prose-wide scroll-reveal">Este case study tiene dos fases: primero, el rediseño completo del flujo de creación de perfiles. Después, un detalle más pequeño pero igual de importante, el modal que resuelve cómo se conecta LinkedIn.</p>
-
-  <h3 class="section-title scroll-reveal">Contexto</h3>
-  <p class="prose prose-wide scroll-reveal">Cuando entré en Magnettu, la plataforma aún no tenía ningún apartado pensado para agencias. Con el tiempo, la empresa pivotó hacia ese sector, y con eso llegó la necesidad de gestionar <strong>perfiles, usuarios y grupos</strong>, algo que hasta entonces no existía como tal.</p>
-  <p class="prose prose-wide scroll-reveal">La primera solución, diseñada por otra diseñadora del equipo sobre la que yo luego iteré, se llamó <strong>"Grupos y Miembros"</strong>: un único espacio que mezclaba usuarios, perfiles y grupos sin distinción clara. Funcionaba, pero generaba confusión constante en el día a día.</p>
-
   <div class="phase-title scroll-reveal">
     <span class="phase-label label">Fase 1</span>
     <h2 class="phase-h">El flujo de creación de perfiles</h2>
   </div>
 
-  <div class="problem-row scroll-reveal">
-    <div class="problem-text">
-      <h3 class="section-title">El problema</h3>
-      <ul class="prose-list prose-wide">
-        <li>Magnettu servía tanto a agencias (colaboración con clientes) como a departamentos de marketing con programas de employee advocacy.</li>
-        <li>Para una agencia, el email del propietario era imprescindible. Para advocacy interno, pedirlo como obligatorio no tenía sentido.</li>
-        <li>Por eso, los managers nos pedían ayuda constantemente para crear nuevos perfiles.</li>
-        <li>Intentar simplificar el flujo para ambos casos generó fricción constante con cada caso de uso nuevo.</li>
-        <li>Para entender qué necesitaba una agencia real, hicimos varias sesiones de research con una que ya usaba la herramienta.</li>
-      </ul>
+  <div class="duo">
+    <div class="card scroll-reveal">
+      <span class="label label-caps">Contexto</span>
+      <h3 class="card-title">La plataforma pivotó hacia agencias</h3>
+      <p class="card-text">Había que gestionar <strong>perfiles, usuarios y grupos</strong>. La primera solución, "Grupos y Miembros", los mezclaba sin distinción clara y generaba confusión constante.</p>
     </div>
-    <div class="problem-stats card">
-      <div>
-        <div class="stat-number">+1.000</div>
-        <div class="stat-caption">clientes activos, entre agencias y programas de employee advocacy</div>
+    <div class="card stat-card scroll-reveal" style="--delay:.1s">
+      <div class="stat-number">+1.000</div>
+      <p class="stat-caption">clientes activos, entre agencias y programas de employee advocacy</p>
+    </div>
+  </div>
+
+  <div class="duo">
+    <div class="card scroll-reveal">
+      <span class="label label-caps">El problema</span>
+      <h3 class="card-title">Un solo flujo para dos casos opuestos</h3>
+      <p class="card-text">Para una agencia el email del propietario era imprescindible. Para advocacy interno, pedirlo no tenía sentido. Los managers nos pedían ayuda constantemente para crear perfiles.</p>
+    </div>
+    <div class="card scroll-reveal" style="--delay:.1s">
+      <span class="label label-caps">Patrón observado en Datadog</span>
+      <div class="funnel scroll-reveal">
+        <div><span class="funnel-label">Empiezan a crear perfiles</span><div class="funnel-bar b1"></div></div>
+        <div><span class="funnel-label">Llegan al paso de LinkedIn</span><div class="funnel-bar b2"></div></div>
+        <div><span class="funnel-label">Completan el flujo</span><div class="funnel-bar b3"></div></div>
       </div>
-      <div class="funnel">
-        <div class="funnel-row">
-          <span class="funnel-label">Empiezan a crear perfiles</span>
-          <div class="funnel-bar b1"></div>
-        </div>
-        <div class="funnel-row">
-          <span class="funnel-label">Llegan al paso de LinkedIn</span>
-          <div class="funnel-bar b2"></div>
-        </div>
-        <div class="funnel-row">
-          <span class="funnel-label">Completan el flujo</span>
-          <div class="funnel-bar b3"></div>
-        </div>
-      </div>
-      <p class="stat-note">Patrón observado en Datadog durante el uso del flujo anterior. Representación ilustrativa, sin cifras exactas disponibles.</p>
+      <p class="stat-note">Representación ilustrativa, sin cifras exactas disponibles.</p>
     </div>
   </div>
 
