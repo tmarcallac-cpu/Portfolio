@@ -719,36 +719,51 @@
     </div>
   </article>
 
-  <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Fase 2 — Chat</h4>
-
-  <p class="prose"><strong>4. Disparador del modal en el chat</strong></p>
-  <ul class="prose" style="padding-left:20px; margin-bottom:12px;">
-    <li>Primeras versiones: aparecía nada más entrar al chat</li>
-    <li>Versión final: aparece tras cierta cantidad de mensajes</li>
-  </ul>
-  <p class="prose">En el test, varios testers comentaron que sentían que se les proponía un plan antes incluso de conocerse.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    El timing de una interacción puede ser tan importante como su contenido. Una misma función, propuesta en el momento equivocado del recorrido, se percibe como invasiva, aunque el diseño visual sea idéntico.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-desicion4.webp" width="2400" height="1000" alt="Chat con el banner y el modal de plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
-
-  <p class="prose"><strong>5. Modal tipo bottom sheet, no pantalla completa</strong><br>Sigue el patrón visual que ya tiene Bumble para sus propios modales, priorizando la consistencia con la app existente sobre una solución de diseño propia.</p>
-  <img src="imagenes/bumble/ligeras/bumble-desicion5.webp" width="2400" height="1083" alt="Modal tipo bottom sheet" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
-
-  <p class="prose"><strong>6. Cambio de copy del tercer botón, de "Ahora no" a "Prefiero seguir hablando"</strong><br>A raíz del test, varios testers interpretaron "Ahora no" como un rechazo, alguno llegó a pensar que eso borraría el chat.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    El copy de una opción negativa comunica tanto como su función. Dos botones pueden tener exactamente el mismo comportamiento técnico y transmitir cosas completamente distintas según las palabras elegidas.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="2400" height="1340" alt="Los tres botones de respuesta al plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
-
-  <p class="prose"><strong>7. Confirmación de match mutuo dentro del chat</strong><br>No existía en las primeras versiones. En los tests, la gente no se daba cuenta de que, tras el "me apunto" de ambos, ya podían organizar el plan libremente.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    Un sistema silencioso, donde no se notifica un "no", solo funciona si el "sí" mutuo es igual de explícito. Si el silencio es la norma en todo el flujo, el usuario no distingue entre "no ha pasado nada todavía" y "ya podéis avanzar", hace falta una señal positiva clara para romper esa ambigüedad.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-desicion7.webp" width="2400" height="1112" alt="Confirmación de match mutuo dentro del chat" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <h4 class="stage-label scroll-reveal">Fase 2 · Chat</h4>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 4</span>
+    <h5 class="card-title">Disparador del modal en el chat</h5>
+    <p class="card-text">Las primeras versiones lo mostraban nada más entrar al chat. En la versión final aparece tras cierta cantidad de mensajes, porque varios testers sentían que se les proponía un plan antes incluso de conocerse.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:2323/843; --w:103.31%; --x:-1.94%; --y:-11.86%"><img src="imagenes/bumble/ligeras/bumble-desicion4.webp" width="2400" height="1000" alt="Chat con el banner y el modal de plan" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>El timing de una interacción puede ser tan importante como su contenido.</p>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 5</span>
+    <h5 class="card-title">Modal tipo bottom sheet, no pantalla completa</h5>
+    <p class="card-text">Sigue el patrón visual de los modales de Bumble. Prioricé la consistencia con la app sobre una solución propia.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:1823/803; --w:131.65%; --x:-10.42%; --y:-18.06%"><img src="imagenes/bumble/ligeras/bumble-desicion5.webp" width="2400" height="1083" alt="Modal tipo bottom sheet" loading="lazy" decoding="async"></div>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 6</span>
+    <h5 class="card-title">Copy del tercer botón, de “Ahora no” a “Prefiero seguir hablando”</h5>
+    <p class="card-text">Varios testers interpretaron “Ahora no” como un rechazo, alguno llegó a pensar que borraría el chat.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:1600/980; --w:150.00%; --x:-25.00%; --y:-20.92%"><img src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="2400" height="1340" alt="Los tres botones de respuesta al plan" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>El copy de una opción negativa comunica tanto como su función.</p>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 7</span>
+    <h5 class="card-title">Confirmación de match mutuo dentro del chat</h5>
+    <p class="card-text">No existía en las primeras versiones. En los tests, la gente no se daba cuenta de que, tras el “me apunto” de ambos, ya podían organizar el plan libremente.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:1300/900; --w:184.62%; --x:-42.46%; --y:-8.33%"><img src="imagenes/bumble/ligeras/bumble-desicion7.webp" width="2400" height="1112" alt="Confirmación de match mutuo dentro del chat" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>Un sistema silencioso solo funciona si el “sí” mutuo es igual de explícito.</p>
+    </div>
+  </article>
 
   <h3 class="sub-h">UI</h3>
 
