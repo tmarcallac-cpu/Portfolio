@@ -268,6 +268,18 @@
   .embed iframe{display:block; width:100%; height:100%; border:0;}
   @media (max-width:600px){.embed{aspect-ratio:3/4;}}
 
+  /* FRASE DESTACADA entre dos líneas y BLOQUE LAVANDA con borde */
+  .card-wide{margin-top:var(--space-sm);}
+  .card-wide .label{margin-bottom:var(--space-sm);}
+  .statement{
+    margin:var(--space-xl) 0; padding:var(--space-lg) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    font-family:'Space Grotesk', sans-serif; font-size:clamp(22px,3.4vw,30px); font-weight:500; line-height:1.3; letter-spacing:-0.01em; color:var(--muted); text-wrap:pretty;
+  }
+  .statement strong{font-weight:700; color:var(--ink);}
+  .card-accent{background:var(--accent-soft); border-color:var(--accent);}
+  .card-accent .label{background:var(--card);}
+  .card-accent .card-text{color:var(--ink);}
+
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
   /* ===== RESTO DE LA PÁGINA, estilo anterior, se rediseña en los próximos pasos ===== */
@@ -303,12 +315,6 @@
     margin:28px 0; font-size:14.5px;
   }
   .callout .callout-label{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:8px;}
-
-  .quote-diff{
-    font-family:'Space Grotesk', sans-serif; font-size:19px; line-height:1.4; color:var(--ink);
-    padding:22px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:30px 0;
-  }
-  .quote-diff span{color:var(--muted);}
 
   .flow{display:flex; flex-direction:column; align-items:center; gap:0; margin:26px 0 8px;}
   .flow-box{width:100%; max-width:480px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 22px; text-align:center;}
@@ -603,18 +609,27 @@
   </div>
   <p class="side-note">Diagrama construido en Miro, incrustado en directo.</p>
 
-  <h3 class="sub-h">Dirección de solución</h3>
-  <p class="prose prose-wide"><strong>Planes como señal de match:</strong> cada persona destaca unos 3 tipos de plan que le gustan en su perfil. El match no se basa solo en fotos o bio, sino en si hay solape de planes entre ambos, es bidireccional desde el inicio, no es "propongo un plan y tú lo eliges", es "a los dos nos gustan estas cosas, por eso hicimos match".</p>
-  <p class="prose prose-wide"><strong>Organizar la cita como checkpoint de doble opt-in:</strong> tras cierta interacción en el chat, Bumble pregunta a los dos por separado si quieren organizar una cita. Si ambos dicen que sí, se activa. Si alguno dice que no, no pasa nada, no hay rechazo explícito ni presión unilateral.</p>
-  <p class="prose prose-wide">Descarté deliberadamente la idea de ayudar con IA a mejorar fotos o el perfil, porque reforzaría el problema real, juzgar solo por el físico, en vez de resolverlo.</p>
-
-  <div class="quote-diff">
-    Hinge resuelve qué proponer. <span>Nosotros resolvemos cómo evitar que proponer se sienta como una carga o una invasión.</span>
+  <h3 class="section-title scroll-reveal">Dirección de solución</h3>
+  <div class="duo">
+    <div class="card scroll-reveal" style="--delay:0s">
+      <span class="label">1</span>
+      <h4 class="card-title">Planes como señal de match</h4>
+      <p class="card-text">Cada persona destaca unos 3 tipos de plan que le gustan en su perfil. El match no se basa solo en fotos o bio, sino en si hay solape de planes entre ambos. Es bidireccional desde el inicio.</p>
+    </div>
+    <div class="card scroll-reveal" style="--delay:.1s">
+      <span class="label">2</span>
+      <h4 class="card-title">Checkpoint de doble opt-in</h4>
+      <p class="card-text">Tras cierta interacción en el chat, Bumble pregunta a los dos por separado si quieren organizar una cita. Si ambos dicen que sí, se activa. Si alguno dice que no, no pasa nada, no hay rechazo explícito ni presión unilateral.</p>
+    </div>
   </div>
-
-  <div class="callout">
-    <span class="callout-label">Por qué encaja con Bumble</span>
-    Bumble ya tiene en su ADN la idea de dar control y seguridad, las mujeres escriben primero. Extender esa misma lógica de consentimiento mutuo a la fase de organizar la cita es coherente con la marca, no un añadido ajeno.
+  <div class="card card-wide scroll-reveal">
+    <span class="label label-caps">Decisión descartada</span>
+    <p class="card-text">Descarté deliberadamente la idea de ayudar con IA a mejorar fotos o el perfil, porque reforzaría el problema real, juzgar solo por el físico, en vez de resolverlo.</p>
+  </div>
+  <p class="statement scroll-reveal"><strong>Hinge resuelve qué proponer.</strong> Nosotros resolvemos cómo evitar que proponer se sienta como una carga o una invasión.</p>
+  <div class="card card-wide card-accent scroll-reveal">
+    <span class="label label-caps">Por qué encaja con Bumble</span>
+    <p class="card-text">Bumble ya tiene en su ADN la idea de dar control y seguridad, las mujeres escriben primero. Extender esa misma lógica de consentimiento mutuo a la fase de organizar la cita es coherente con la marca, no un añadido ajeno.</p>
   </div>
 
   <div class="phase-title">
