@@ -155,11 +155,15 @@
 
   .cs-divider{border:none; border-top:1px solid var(--line); margin:var(--space-xl) 0;}
 
-  /* TÍTULOS: fase y apartados. La fase usa .phase-main hasta que se rediseñe la segunda */
-  .phase-title.phase-main{margin:112px 0 0;}
-  .cs-cover + .phase-title.phase-main{margin-top:64px;}
-  .phase-title.phase-main .phase-label{line-height:1.5; color:var(--accent-strong);}
-  .phase-title.phase-main h2{font-weight:700; font-size:var(--fs-phase); line-height:var(--lh-phase); letter-spacing:-0.02em;}
+  /* TÍTULOS: fase y apartados */
+  .phase-title{margin:112px 0 0; text-align:center;}
+  .phase-title .phase-label{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:12px; line-height:1.5; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--accent-strong); background:var(--accent-soft); padding:5px 12px; border-radius:100px; margin-bottom:14px;
+  }
+  .phase-title h2{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:var(--fs-phase); line-height:var(--lh-phase); letter-spacing:-0.02em; margin:0;}
+  @media (max-width:760px){.phase-title{margin-top:80px;}}
+  .cs-cover + .phase-title{margin-top:64px;}
   .section-title{
     font-family:'Space Grotesk', sans-serif; font-size:var(--fs-h2); font-weight:700; line-height:var(--lh-h2); letter-spacing:-0.02em;
     margin:var(--space-2xl) 0 var(--space-md);
@@ -280,6 +284,17 @@
   .card-accent .label{background:var(--card);}
   .card-accent .card-text{color:var(--ink);}
 
+  /* CAPTURA enmarcada a todo el ancho, LISTA de hallazgos y tarjetas de cambio */
+  .shot-frame{margin-top:var(--space-md); padding:clamp(10px,2.4vw,24px); background:var(--shot-bg); border:1px solid var(--line); border-radius:var(--radius);}
+  .shot-frame img{display:block; width:100%;}
+  .side-note + .card-wide{margin-top:var(--space-md);}
+  .findings{display:grid; gap:14px; padding-left:20px; font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink);}
+  .findings li{padding-left:4px;}
+  .findings li::marker{color:var(--accent);}
+  .card h4.label{font-weight:400;}
+  .section-bridge{margin-top:var(--space-lg);}
+  .trio .card-title{font-size:var(--fs-h3); line-height:var(--lh-h3); margin-bottom:8px;}
+
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
   /* ===== RESTO DE LA PÁGINA, estilo anterior, se rediseña en los próximos pasos ===== */
@@ -294,21 +309,6 @@
   .prose li{margin-bottom:12px;}
   .prose li:last-child{margin-bottom:0;}
 
-  .prose-list{max-width:64ch; font-family:'IBM Plex Sans', sans-serif; font-size:15.5px; color:var(--ink); margin:14px 0; padding-left:20px; list-style:disc;}
-  .prose-list li{margin-bottom:12px;}
-  .prose-list li:last-child{margin-bottom:0;}
-  .prose-list li::marker{color:var(--muted);}
-  .prose-list strong{font-weight:600;}
-  .prose-list.prose-wide{max-width:none;}
-
-  .phase-title{margin:64px 0 8px; text-align:center;}
-  .phase-title .phase-label{
-    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase;
-    color:var(--accent); background:var(--accent-soft); padding:5px 12px; border-radius:100px; margin-bottom:14px;
-  }
-  .phase-title h2{
-    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:28px; line-height:1.25; margin:0;
-  }
 
   .callout{
     border:1px solid var(--accent); background:var(--accent-soft); padding:20px 22px; border-radius:var(--radius);
@@ -350,7 +350,6 @@
   .flow-outcome.pos .fo-label{color:var(--mint);}
   @media (max-width:600px){.flow-branches, .flow-triggers{grid-template-columns:1fr; display:flex; flex-direction:column;}}
 
-  .miro-note{font-size:12.5px; color:var(--muted); font-style:italic; margin-top:10px;}
 
   .roadmap{margin:24px 0 8px; border-left:2px solid var(--line); padding-left:24px;}
   .rm-item{position:relative; padding-bottom:22px;}
@@ -456,7 +455,7 @@
     <div class="cs-divider"></div>
   </div>
 
-  <div class="phase-title phase-main scroll-reveal">
+  <div class="phase-title scroll-reveal">
     <span class="phase-label">Research y diseño</span>
     <h2 class="phase-h">Entender el problema antes de diseñar</h2>
   </div>
@@ -632,26 +631,45 @@
     <p class="card-text">Bumble ya tiene en su ADN la idea de dar control y seguridad, las mujeres escriben primero. Extender esa misma lógica de consentimiento mutuo a la fase de organizar la cita es coherente con la marca, no un añadido ajeno.</p>
   </div>
 
-  <div class="phase-title">
+  <div class="phase-title scroll-reveal">
     <span class="phase-label">Prototipo y validación</span>
     <h2 class="phase-h">De la idea al prototipo probado</h2>
   </div>
 
-  <h3 class="sub-h">Test de usabilidad</h3>
-  <p class="prose">Para testear esto con usuarios reales, construí un prototipo interactivo en HTML con ayuda de IA, no una pieza de producción, sino una herramienta rápida para poder observar cómo navegaba la gente de verdad. Tiene algunos fallos visuales y de flujo, priorizar velocidad de iteración sobre acabado fue una decisión consciente para poder testear antes.</p>
-
-  <img src="imagenes/bumble/ligeras/imagen-bumble-test.webp" width="1600" height="853" alt="Test de usabilidad — prototipo interactivo" style="width:100%; height:auto; object-fit:contain; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
-  <p class="miro-note">Prototipo interactivo construido con IA para el test de usabilidad.</p>
-
-  <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Hallazgos</h4>
-  <ul class="prose-list prose-wide">
-    <li>El banner "Match de plan" pasaba desapercibido antes de dar like, competía mal con la foto y el nombre.</li>
-    <li>Había ambigüedad entre el botón de like pequeño y el grande.</li>
-    <li>El checkpoint de "Planear" se sentía prematuro si aparecía sin conversación previa.</li>
-    <li>Los testers hombres proyectaron que "las chicas tardan en decir que sí"; la tester mujer no confirmó ese patrón y propuso una opción intermedia, que se incorporó al diseño.</li>
-    <li>La navegación para editar planes y el aviso silencioso se entendieron bien, sin necesidad de explicarlos.</li>
-  </ul>
-  <p class="prose prose-wide">En las 2 sesiones finales, ya sobre el diseño iterado, el objetivo principal (que el match por planes y el checkpoint se entendieran sin explicación) se cumplió en ambas. De estos tests salieron tres cambios directos: más peso visual al banner de match, el modal se retrasó hasta cierta cantidad de mensajes en el chat, y el copy del tercer botón pasó de "Ahora no" a "Prefiero seguir hablando", porque se interpretaba como rechazo.</p>
+  <h3 class="section-title scroll-reveal">Test de usabilidad</h3>
+  <p class="section-text scroll-reveal">Para testear con usuarios reales, construí un prototipo interactivo en HTML con ayuda de IA, no una pieza de producción, sino una herramienta rápida para observar cómo navegaba la gente de verdad. Tiene algunos fallos visuales y de flujo, priorizar velocidad de iteración sobre acabado fue una decisión consciente.</p>
+  <div class="shot-frame scroll-reveal">
+    <img src="imagenes/bumble/ligeras/imagen-bumble-test.webp" width="1600" height="853" alt="Test de usabilidad — prototipo interactivo" loading="lazy" decoding="async">
+  </div>
+  <p class="side-note">Prototipo interactivo construido con IA para el test de usabilidad.</p>
+  <div class="card card-wide scroll-reveal">
+    <h4 class="label label-caps">Hallazgos</h4>
+    <ul class="findings">
+      <li>El banner “Match de plan” pasaba desapercibido antes de dar like, competía mal con la foto y el nombre.</li>
+      <li>Había ambigüedad entre el botón de like pequeño y el grande.</li>
+      <li>El checkpoint de “Planear” se sentía prematuro si aparecía sin conversación previa.</li>
+      <li>Los testers hombres proyectaron que “las chicas tardan en decir que sí”, la tester mujer no confirmó ese patrón y propuso una opción intermedia, que se incorporó al diseño.</li>
+      <li>La navegación para editar planes y el aviso silencioso se entendieron bien.</li>
+    </ul>
+  </div>
+  <p class="section-text section-bridge scroll-reveal">En las 2 sesiones finales, ya sobre el diseño iterado, el objetivo principal se cumplió en ambas. De estos tests salieron tres cambios directos.</p>
+  <div class="trio">
+    <div class="card scroll-reveal" style="--delay:0s">
+      <span class="label label-caps">Cambio 1</span>
+      <h4 class="card-title">Más peso visual al banner</h4>
+      <p class="card-text">Para que el match de plan se note antes de dar like.</p>
+    </div>
+    <div class="card scroll-reveal" style="--delay:.1s">
+      <span class="label label-caps">Cambio 2</span>
+      <h4 class="card-title">El modal se retrasa</h4>
+      <p class="card-text">Aparece tras cierta cantidad de mensajes en el chat.</p>
+    </div>
+    <div class="card scroll-reveal" style="--delay:.2s">
+      <span class="label label-caps">Cambio 3</span>
+      <h4 class="card-title">Nuevo copy del tercer botón</h4>
+      <p class="card-text">Pasó de “Ahora no” a “Prefiero seguir hablando”, porque se interpretaba como rechazo.</p>
+    </div>
+  </div>
 
   <h3 class="sub-h">Cómo fue evolucionando</h3>
   <p class="prose">El diseño pasó por tres versiones antes de llegar a la actual, cada cambio surgió de algo concreto que salió en los tests de usabilidad, no de intuición sin contrastar.</p>
