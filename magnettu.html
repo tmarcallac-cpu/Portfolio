@@ -30,7 +30,7 @@
   :root{
     --radius:22px; --radius-img:14px; --maxw:900px;
     --card-pad:32px;
-    --h2-size:clamp(24px, calc(4vw - 10px), 34px); /* igual que en la home */
+    --h2-size:var(--fs-h2); /* igual que en la home */
 
     /* Escala de espaciado — base 8px */
     --space-xs:8px;   /* elementos muy pegados: gaps internos pequeños */
@@ -92,7 +92,7 @@
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:var(--card-pad);
   }
   .note{ /* avisos: usar con .note-fail (por qué falló) o .note-change (qué cambió) */
-    border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14px; color:var(--ink);
+    border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:var(--fs-support); line-height:var(--lh-support); color:var(--ink);
   }
   .note b{color:inherit; font-weight:600;}
   .note > b{display:block;}
@@ -129,8 +129,8 @@
   /* CABECERA: ficha, scope y resultados */
   .card-sm{padding:16px 18px; border-radius:16px;} /* variante pequeña de .card */
   .meta-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr); gap:12px; margin-top:var(--space-xl);}
-  .meta-grid dt{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
-  .meta-grid dd{font-size:15px; line-height:1.45; font-weight:500; color:var(--ink);}
+  .meta-grid dt{font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+  .meta-grid dd{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); font-weight:500; color:var(--ink);}
 
   /* PROCESO: mismas clases que "Mi proceso de diseño" en la home, aquí en una fila que se desplaza */
   .process-block{margin-top:var(--space-xl);}
@@ -207,14 +207,14 @@
     background:var(--shot-bg); border:1px solid var(--line); border-radius:var(--radius-img);
   }
   .shot img{display:block; width:100%; height:100%; object-fit:contain;} /* siempre completa, sin recortar */
-  .version-title{font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:700; line-height:1.3; margin-bottom:var(--space-sm);}
+  .version-title{font-family:'Space Grotesk', sans-serif; font-size:var(--fs-h3); font-weight:700; line-height:var(--lh-h3); margin-bottom:var(--space-sm);}
   .version .note{width:100%; margin-top:auto;}
   .note strong{font-weight:600;}
   .note-fail strong{color:var(--coral-ink);}
   .note-change strong{color:var(--mint-ink);}
   @media (max-width:760px){.versions{grid-template-columns:minmax(0,1fr);}}
 
-  .version-text{font-size:15px; line-height:1.55; color:var(--muted);}
+  .version-text{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--muted);}
 
   /* TESTEO */
   .test-steps{list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-md);}
@@ -223,7 +223,7 @@
     background:var(--accent-soft); color:var(--accent-strong); font-family:'IBM Plex Mono', monospace; font-size:16px; font-weight:500;
   }
   .step-title{font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:700; line-height:1.3; margin-bottom:4px;}
-  .test-steps p{font-size:14.5px; line-height:1.5; color:var(--muted);}
+  .test-steps p{font-size:var(--fs-support); line-height:var(--lh-support); color:var(--muted);}
   .proto-shots{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:var(--space-xl);}
   .proto-shots img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius-img);}
   @media (max-width:760px){
@@ -233,13 +233,13 @@
     .proto-shots{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:var(--space-lg);}
   }
 
-  .proto-note{margin-top:12px; font-size:12.5px; font-style:italic; color:var(--muted);}
+  .proto-note{margin-top:12px; font-size:var(--fs-small); line-height:var(--lh-small); font-style:italic; color:var(--muted);}
   .proto-note + .phase-title{margin-top:var(--space-2xl);} /* mismo espacio que entre las demás secciones */
 
   .key-question{margin:var(--space-md) 0; padding:clamp(36px,6vw,64px) clamp(22px,6vw,64px); text-align:center; background:var(--accent-soft); border-radius:32px;}
   .key-question .label{background:var(--card);}
   .key-question-title{margin:18px 0 14px; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(28px,5vw,46px); line-height:1.1; letter-spacing:-0.02em; text-wrap:balance;}
-  .key-question p{max-width:54ch; margin:0 auto; font-size:16.5px; color:var(--ink);}
+  .key-question p{max-width:54ch; margin:0 auto; font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink);}
   .shot-full{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius);}
 
   /* CONTEXTO Y PROBLEMA: filas de dos tarjetas, la primera más ancha */
@@ -257,20 +257,20 @@
   .stat-caption{margin-top:12px; font-size:15px; line-height:1.5; color:var(--muted);}
 
   .funnel{display:flex; flex-direction:column; gap:14px;}
-  .funnel-label{display:block; margin-bottom:6px; font-size:13.5px; line-height:1.4; color:var(--ink);}
+  .funnel-label{display:block; margin-bottom:6px; font-size:var(--fs-support); line-height:var(--lh-support); color:var(--ink);}
   .funnel-bar{width:0; height:26px; border-radius:8px; transition:width 1s cubic-bezier(.2,.7,.2,1) var(--delay,0s);} /* crecen al entrar en pantalla */
   .funnel.is-visible .funnel-bar{width:var(--w);}
   .funnel-bar.b1{--w:100%; --delay:.15s; background:var(--bar-1);}
   .funnel-bar.b2{--w:62%; --delay:.3s; background:var(--bar-2);}
   .funnel-bar.b3{--w:34%; --delay:.45s; background:var(--bar-3);}
-  .stat-note{margin-top:var(--space-sm); font-style:italic; font-size:12.5px; line-height:1.5; color:var(--muted);}
+  .stat-note{margin-top:var(--space-sm); font-style:italic; font-size:var(--fs-small); line-height:var(--lh-small); color:var(--muted);}
   @media (prefers-reduced-motion: reduce){.funnel-bar{width:var(--w); transition:none;}}
   .duo.duo-even{grid-template-columns:repeat(2,minmax(0,1fr));}
   .section-title + .duo{margin-top:0;}
   .trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-sm); margin-top:var(--space-md);}
   .trio .card{padding:24px;}
-  .trio .card-title{font-size:19px; margin-bottom:8px;}
-  .trio .card-text{font-size:15px;}
+  .trio .card-title{font-size:var(--fs-h3); line-height:var(--lh-h3); margin-bottom:8px;}
+  .trio .card-text{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm);}
   .card-shot{display:flex; align-items:center; padding:16px;}
   .card-shot img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius-img);}
   @media (max-width:760px){.duo, .duo.duo-even, .trio{grid-template-columns:minmax(0,1fr);}}
@@ -302,6 +302,7 @@
   .nextproj a:hover{text-decoration:underline;}
   @media (max-width:760px){.nextproj{flex-direction:column; align-items:flex-start; gap:16px;}}
 </style>
+<link rel="stylesheet" href="tipografia.css">
 <script>
   (function(){
     var saved = localStorage.getItem('theme');
