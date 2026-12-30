@@ -295,6 +295,17 @@
   .section-bridge{margin-top:var(--space-lg);}
   .trio .card-title{font-size:var(--fs-h3); line-height:var(--lh-h3); margin-bottom:8px;}
 
+  /* DECISIONES: etiqueta, título, texto, captura y principio aplicado */
+  .stage-label{margin:var(--space-lg) 0 var(--space-sm); font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); font-weight:400; line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .decision + .decision{margin-top:var(--space-md);}
+  .decision .label{margin-bottom:var(--space-sm);}
+  .decision .shot-frame{padding:clamp(6px,1.2vw,12px); border-radius:16px;}
+  .shot-trim{position:relative; overflow:hidden;} /* oculta el margen transparente del archivo, sin cortar contenido */
+  .shot-trim img{position:absolute; max-width:none; width:var(--w); left:var(--x); top:var(--y);}
+  .principle{margin-top:var(--space-sm); padding:14px 18px; border-left:3px solid var(--accent); border-radius:0 12px 12px 0; background:var(--accent-soft);}
+  .principle-label{display:block; margin-bottom:4px; font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong);}
+  .principle p{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--ink);}
+
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
   /* ===== RESTO DE LA PÁGINA, estilo anterior, se rediseña en los próximos pasos ===== */
@@ -671,33 +682,42 @@
     </div>
   </div>
 
-  <h3 class="sub-h">Cómo fue evolucionando</h3>
-  <p class="prose">El diseño pasó por tres versiones antes de llegar a la actual, cada cambio surgió de algo concreto que salió en los tests de usabilidad, no de intuición sin contrastar.</p>
+  <h3 class="section-title scroll-reveal">Cómo fue evolucionando</h3>
+  <p class="section-text scroll-reveal">El diseño pasó por varias versiones antes de llegar a la actual, y cada cambio surgió de algo concreto que salió en los tests de usabilidad, no de intuición sin contrastar.</p>
 
-  <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Fase 1 — Perfil y descubrimiento</h4>
-
-  <p class="prose"><strong>1. Buscador de planes dentro del modal de novedad</strong><br>Al abrir Bumble, con cuenta ya creada, aparece un modal de novedad con un botón "Ver cómo funciona", que despliega las opciones, incluyendo el buscador de planes.</p>
-  <img src="imagenes/bumble/ligeras/bumble-desicion1.webp" width="2400" height="1060" alt="Modal de novedad y buscador de planes" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
-
-  <p class="prose"><strong>2. Posición del banner "Match de plan"</strong></p>
-  <ul class="prose" style="padding-left:20px; margin-bottom:12px;">
-    <li>Primera versión: abajo</li>
-    <li>Segunda versión: arriba</li>
-    <li>Tercera versión: vuelve abajo, consistente con dónde Bumble ya muestra sus notificaciones de coincidencias</li>
-  </ul>
-  <p class="prose">En el test de usabilidad, ninguna de las dos posiciones anteriores resolvía el problema, la gente seguía sin notar el banner antes de dar like.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    Antes de mover un elemento de sitio, hay que descartar que el problema sea de jerarquía visual (contraste, peso, color) y no de posición. Mover algo sin resolver su jerarquía repite el mismo fallo en otro lugar, como pasó aquí entre la primera y la segunda versión.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-desicion2.webp" width="2400" height="1178" alt="Comparativa de las 3 posiciones del banner Match de plan" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
-
-  <p class="prose"><strong>3. Card "Match de plan" dentro del perfil</strong><br>No existía en la primera ni en la segunda versión, se añadió en la tercera al observar, en los tests, que la gente sí se detenía a mirar el perfil completo antes de decidir.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    Cuando un mensaje clave depende de que el usuario lo vea en un único punto del recorrido, conviene reforzarlo en más de un momento del flujo, no confiar todo a un solo elemento. Aquí, el perfil actúa como una segunda oportunidad de comunicar la coincidencia, sin duplicar esfuerzo de diseño.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-desicion3.webp" width="2400" height="898" alt="Card de match de plan dentro del perfil" style="width:100%; border-radius:5px; margin:20px 0 8px; display:block;" loading="lazy" decoding="async">
+  <h4 class="stage-label scroll-reveal">Fase 1 · Perfil y descubrimiento</h4>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 1</span>
+    <h5 class="card-title">Buscador de planes en el modal de novedad</h5>
+    <p class="card-text">Al abrir Bumble, con cuenta ya creada, aparece un modal de novedad con un botón “Ver cómo funciona”, que despliega las opciones, incluyendo el buscador de planes.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:1300/784; --w:184.62%; --x:-42.31%; --y:-17.86%"><img src="imagenes/bumble/ligeras/bumble-desicion1.webp" width="2400" height="1060" alt="Modal de novedad y buscador de planes" loading="lazy" decoding="async"></div>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 2</span>
+    <h5 class="card-title">Posición del banner “Match de plan”</h5>
+    <p class="card-text">Abajo, luego arriba, y de nuevo abajo. Ninguna posición resolvía el problema, la gente seguía sin notar el banner antes de dar like.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:2184/973; --w:109.89%; --x:-0.92%; --y:-15.93%"><img src="imagenes/bumble/ligeras/bumble-desicion2.webp" width="2400" height="1178" alt="Comparativa de las 3 posiciones del banner Match de plan" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>Antes de mover un elemento de sitio, hay que descartar que el problema sea de jerarquía visual y no de posición.</p>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">Decisión 3</span>
+    <h5 class="card-title">Card “Match de plan” dentro del perfil</h5>
+    <p class="card-text">No existía en las dos primeras versiones, se añadió en la tercera al observar que la gente sí se detenía a mirar el perfil completo antes de decidir.</p>
+    <div class="shot-frame">
+      <div class="shot-trim" style="aspect-ratio:1100/803; --w:218.18%; --x:-58.91%; --y:-4.36%"><img src="imagenes/bumble/ligeras/bumble-desicion3.webp" width="2400" height="898" alt="Card de match de plan dentro del perfil" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>Cuando un mensaje clave depende de un único punto del recorrido, conviene reforzarlo en más de un momento del flujo.</p>
+    </div>
+  </article>
 
   <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">Fase 2 — Chat</h4>
 
