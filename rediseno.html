@@ -155,10 +155,51 @@
 
   .cs-divider{border:none; border-top:1px solid var(--line); margin:var(--space-xl) 0;}
 
+  /* TÍTULOS: fase y apartados. La fase usa .phase-main hasta que se rediseñe la segunda */
+  .phase-title.phase-main{margin:112px 0 0;}
+  .cs-cover + .phase-title.phase-main{margin-top:64px;}
+  .phase-title.phase-main .phase-label{line-height:1.5; color:var(--accent-strong);}
+  .phase-title.phase-main h2{font-weight:700; font-size:var(--fs-phase); line-height:var(--lh-phase); letter-spacing:-0.02em;}
+  .section-title{
+    font-family:'Space Grotesk', sans-serif; font-size:var(--fs-h2); font-weight:700; line-height:var(--lh-h2); letter-spacing:-0.02em;
+    margin:var(--space-2xl) 0 var(--space-md);
+  }
+  .section-text{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink);}
+
+  /* TARJETAS en dos y tres columnas */
+  .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-sm);}
+  .trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-sm); margin-top:var(--space-md);}
+  .duo .label, .trio .label{margin-bottom:var(--space-sm);}
+  .label-caps{letter-spacing:.06em; text-transform:uppercase;}
+  .card-title{font-family:'Space Grotesk', sans-serif; font-size:var(--fs-card); font-weight:700; line-height:var(--lh-card); letter-spacing:-0.01em; margin-bottom:12px;}
+  .card-text{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--muted);}
+  .trio .card{padding:24px;}
+  .trio .card-text{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm);}
+  @media (max-width:760px){.duo, .trio{grid-template-columns:minmax(0,1fr);}}
+
+  /* PREGUNTA CLAVE */
+  .key-question{margin:var(--space-md) 0 0; padding:clamp(32px,5vw,52px) clamp(22px,6vw,64px); text-align:center; background:var(--accent-soft); border-radius:32px;}
+  .key-question p{max-width:58ch; margin:0 auto; font-size:clamp(17px,2.1vw,20px); line-height:1.6; font-style:italic; color:var(--ink); text-wrap:pretty;}
+
+  /* INSIGHTS: avisos con borde de color dentro de una tarjeta */
+  .tone-coral{--tone:var(--coral-ink); --tone-soft:var(--coral-soft); --tone-line:var(--coral-line);}
+  .tone-mint{--tone:var(--mint-ink); --tone-soft:var(--mint-soft); --tone-line:var(--mint-line);}
+  .card.tone-coral, .card.tone-mint{border-color:var(--tone-line);}
+  .tone-coral .label, .tone-mint .label{background:var(--tone-soft); color:var(--tone); font-weight:400;}
+  .insight-notes{list-style:none; display:grid; gap:12px;}
+  .insight-notes li{padding:14px 16px; border-left:3px solid var(--tone); border-radius:0 12px 12px 0; background:var(--tone-soft); font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--ink);}
+
+  /* ENLACE A DOCUMENTO: toda la tarjeta es clicable */
+  .doc-card{display:flex; align-items:center; gap:18px; margin-top:var(--space-sm); padding:20px 24px; text-decoration:none;}
+  .doc-card:hover{border-color:var(--accent);}
+  .doc-card .label{flex-shrink:0;}
+  .doc-card strong{display:block; font-family:'Space Grotesk', sans-serif; font-size:var(--fs-h3); font-weight:700; line-height:var(--lh-h3); margin-bottom:4px;}
+  .doc-card .doc-text{display:block; font-size:var(--fs-support); line-height:var(--lh-support); color:var(--muted);}
+
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
   /* ===== RESTO DE LA PÁGINA, estilo anterior, se rediseña en los próximos pasos ===== */
-  .problem-statement, .research-card, .doc-link, .callout, .miro-wrap{--radius:5px;}
+  .callout, .miro-wrap{--radius:5px;}
 
   h3.sub-h{font-family:'Space Grotesk', sans-serif; font-size:19px; margin:44px 0 12px;}
   .prose{font-size:15.5px; color:var(--ink);}
@@ -184,36 +225,6 @@
   .phase-title h2{
     font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:28px; line-height:1.25; margin:0;
   }
-
-  .problem-statement{
-    border-left:3px solid var(--accent); background:var(--accent-soft); padding:20px 22px; border-radius:0 var(--radius) var(--radius) 0;
-    margin:22px 0; font-size:15px; font-style:italic;
-  }
-
-  .research-cards{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:20px 0 8px;}
-  @media (max-width:700px){.research-cards{grid-template-columns:1fr;}}
-  .research-card{border:1px solid var(--line); border-radius:var(--radius); background:var(--card); padding:18px;}
-  .research-card .rc-tag{font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; color:var(--accent); margin-bottom:8px; display:block;}
-  .research-card p{font-size:13.5px; color:var(--muted);}
-
-  .insights-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin:20px 0 8px;}
-  @media (max-width:700px){.insights-grid{grid-template-columns:1fr;}}
-  .insight-title{font-family:'Space Grotesk', sans-serif; font-size:15px; font-weight:600; margin-bottom:12px;}
-  .insight-title.coral{color:var(--coral);}
-  .insight-title.mint{color:var(--mint);}
-  .insight-list{list-style:none; display:flex; flex-direction:column; gap:12px;}
-  .insight-list li{padding:12px 14px; border-radius:8px; font-size:13.5px; line-height:1.45;}
-  .insight-list li.chip-coral{background:var(--coral-soft); color:var(--coral);}
-  .insight-list li.chip-mint{background:var(--mint-soft); color:var(--mint);}
-
-  .doc-link{
-    display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 18px; margin:18px 0; text-decoration:none; background:var(--card); transition:border-color .15s;
-  }
-  .doc-link:hover{border-color:var(--accent);}
-  .doc-link .ic{width:36px; height:36px; border-radius:6px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:11px; flex-shrink:0;}
-  .doc-link .tx strong{font-size:14px; display:block;}
-  .doc-link .tx span{font-size:12.5px; color:var(--muted);}
 
   table.matrix{width:100%; border-collapse:collapse; margin:18px 0 8px; font-size:13px;}
   table.matrix th, table.matrix td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top;}
@@ -400,65 +411,67 @@
     <div class="cs-divider"></div>
   </div>
 
-  <div class="phase-title">
+  <div class="phase-title phase-main scroll-reveal">
     <span class="phase-label">Research y diseño</span>
     <h2 class="phase-h">Entender el problema antes de diseñar</h2>
   </div>
 
-  <h3 class="sub-h">Contexto</h3>
-  <p class="prose">Antes de decidirme por Bumble, exploré otra dirección con una entrevista sobre YouTube, pero la persona estaba satisfecha con el producto y no había una fricción real que justificara un rediseño. En cambio, una entrevista sobre citas online sacó a la luz un problema mucho más claro y con más capas, así que decidí centrar el case study ahí.</p>
-  <p class="prose">Hice tres entrevistas en total. En todas apareció el mismo patrón: las decisiones de match se basan casi por completo en la foto, y una vez hay match, la responsabilidad de proponer y organizar la cita recae en una sola persona.</p>
-
-  <h3 class="sub-h">El problema</h3>
-  <p class="prose prose-wide">Los perfiles actuales reducen la decisión de dar like casi por completo al aspecto físico, nadie lee la bio a fondo. Y una vez hay match, organizar la cita se convierte en una carga unilateral, normalmente para el hombre, sin que haya ninguna forma compartida de decidir el plan.</p>
-
-  <div class="problem-statement">
-    "Los perfiles actuales reducen la decisión de dar like al aspecto físico, y una vez hay match, la responsabilidad de proponer y encontrar un plan recae por completo en una persona. ¿Cómo rediseñamos el perfil y el flujo post-match para que el match se base también en afinidad de planes, y la organización de la cita sea compartida?"
+  <h3 class="section-title scroll-reveal">Contexto y problema</h3>
+  <div class="duo">
+    <div class="card scroll-reveal" style="--delay:0s">
+      <span class="label label-caps">Contexto</span>
+      <h4 class="card-title">Una entrevista sobre citas online lo cambió todo</h4>
+      <p class="card-text">Antes de decidirme por Bumble, exploré otra dirección con una entrevista sobre YouTube, pero la persona estaba satisfecha con el producto. Una entrevista sobre citas online sacó a la luz un problema mucho más claro, así que centré el case study ahí.</p>
+    </div>
+    <div class="card scroll-reveal" style="--delay:.1s">
+      <span class="label label-caps">El patrón</span>
+      <h4 class="card-title">Tres entrevistas, el mismo patrón</h4>
+      <p class="card-text">Las decisiones de match se basan casi por completo en la foto, y una vez hay match, la responsabilidad de proponer y organizar la cita recae en una sola persona.</p>
+    </div>
+  </div>
+  <div class="key-question scroll-reveal">
+    <p>Los perfiles actuales reducen la decisión de dar like al aspecto físico, y una vez hay match, la responsabilidad de proponer y encontrar un plan recae por completo en una persona. ¿Cómo rediseñamos el perfil y el flujo post-match para que el match se base también en afinidad de planes, y la organización de la cita sea compartida?</p>
   </div>
 
-  <h3 class="sub-h">Insights</h3>
-  <p class="prose prose-wide">De ahí salen dos lecturas: qué está fallando hoy y qué necesita resolver el diseño.</p>
-
-  <div class="insights-grid">
-    <div class="insight-col">
-      <h4 class="insight-title coral">Pain points</h4>
-      <ul class="insight-list">
-        <li class="chip-coral">El like se decide casi solo por las fotos, la bio no se lee</li>
-        <li class="chip-coral">Toda la responsabilidad de proponer y organizar la cita recae en una sola persona</li>
-        <li class="chip-coral">Hay conexión en el chat que luego no se sostiene en persona</li>
+  <h3 class="section-title scroll-reveal">Insights</h3>
+  <div class="duo">
+    <div class="card tone-coral scroll-reveal" style="--delay:0s">
+      <h4 class="label label-caps">Pain points</h4>
+      <ul class="insight-notes">
+        <li>El like se decide casi solo por las fotos, la bio no se lee</li>
+        <li>Toda la responsabilidad de proponer y organizar la cita recae en una sola persona</li>
+        <li>Hay conexión en el chat que luego no se sostiene en persona</li>
       </ul>
     </div>
-    <div class="insight-col">
-      <h4 class="insight-title mint">Necesidades de diseño</h4>
-      <ul class="insight-list">
-        <li class="chip-mint">El perfil debe comunicar algo más que apariencia física</li>
-        <li class="chip-mint">La organización de la cita debe sentirse compartida desde el match</li>
-        <li class="chip-mint">El match debe anticipar afinidad real, no solo interés inicial</li>
+    <div class="card tone-mint scroll-reveal" style="--delay:.1s">
+      <h4 class="label label-caps">Necesidades de diseño</h4>
+      <ul class="insight-notes">
+        <li>El perfil debe comunicar algo más que apariencia física</li>
+        <li>La organización de la cita debe sentirse compartida desde el match</li>
+        <li>El match debe anticipar afinidad real, no solo interés inicial</li>
       </ul>
     </div>
   </div>
 
-  <h3 class="sub-h">Research</h3>
-  <p class="prose prose-wide">Hice tres entrevistas, dos con hombres y una con una mujer, para poder contrastar el problema desde los dos lados.</p>
-
-  <div class="research-cards">
-    <div class="research-card">
-      <span class="rc-tag">Entrevista 1</span>
-      <p>Usa Bumble por soledad, encuentra match con poca frecuencia, y siempre espera que sea el hombre quien proponga la cita.</p>
+  <h3 class="section-title scroll-reveal">Research</h3>
+  <p class="section-text scroll-reveal">Hice tres entrevistas, dos con hombres y una con una mujer, para poder contrastar el problema desde los dos lados.</p>
+  <div class="trio">
+    <div class="card scroll-reveal" style="--delay:0s">
+      <span class="label label-caps">Entrevista 1</span>
+      <p class="card-text">Usa Bumble por soledad, encuentra match con poca frecuencia, y siempre espera que sea el hombre quien proponga la cita.</p>
     </div>
-    <div class="research-card">
-      <span class="rc-tag">Entrevista 2</span>
-      <p>La foto decide el like, la bio casi no se lee. Elige el lugar de la cita pensando en poder "cortar" fácil, no en lo que prefiere la otra persona.</p>
+    <div class="card scroll-reveal" style="--delay:.1s">
+      <span class="label label-caps">Entrevista 2</span>
+      <p class="card-text">La foto decide el like, la bio casi no se lee. Elige el lugar de la cita pensando en poder “cortar” fácil, no en lo que prefiere la otra persona.</p>
     </div>
-    <div class="research-card">
-      <span class="rc-tag">Entrevista 3</span>
-      <p>La bio funciona como filtro negativo, no como gancho. Si el lugar propuesto no le genera confianza, directamente no va, sin explicación.</p>
+    <div class="card scroll-reveal" style="--delay:.2s">
+      <span class="label label-caps">Entrevista 3</span>
+      <p class="card-text">La bio funciona como filtro negativo, no como gancho. Si el lugar propuesto no le genera confianza, directamente no va, sin explicación.</p>
     </div>
   </div>
-
-  <a class="doc-link" href="empathy-map-bumble.pdf" target="_blank">
-    <span class="ic">PDF</span>
-    <span class="tx"><strong>Ver Empathy Map completo</strong><span>Dice, piensa, siente y hace, con la fuente de cada insight</span></span>
+  <a class="card doc-card scroll-reveal" href="empathy-map-bumble.pdf" target="_blank" rel="noopener">
+    <span class="label">PDF</span>
+    <span><strong>Ver Empathy Map completo</strong><span class="doc-text">Dice, piensa, siente y hace, con la fuente de cada insight</span></span>
   </a>
 
   <h3 class="sub-h">Competitive analysis</h3>
