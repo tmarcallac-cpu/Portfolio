@@ -16,6 +16,7 @@
     --coral-ink:#B23A2C; --coral-line:#FAD0CA; --mint-ink:#0E6B50; --mint-line:#BFEBDC;
     --bar-1:#7385D8; --bar-2:#4A5BB5; --bar-3:#E95B4C; /* barras del embudo */
     --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); --shot-bg:#E9ECF8; --step-bg:#EDEFFA; color-scheme:light;
+    --lav:#5B54D6; --lav-soft:#EEEBFF; --teal:#197568; --teal-soft:#E3F4F0; /* mapa del modal */
   }
   [data-theme="dark"]{
     --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4; --muted-soft:#6E6A7D;
@@ -24,6 +25,7 @@
     --coral-ink:#FF9D92; --coral-line:#5C352D; --mint-ink:#4FD8AC; --mint-line:#24503F;
     --bar-1:#9A94FA; --bar-2:#6C64DC; --bar-3:#FF7A6C;
     --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); --step-bg:var(--accent-soft); color-scheme:dark;
+    --lav:#A6A1FF; --lav-soft:#22203F; --teal:#5FD0BE; --teal-soft:#1B2A2B;
   }
   :root{
     --radius:22px; --radius-img:14px; --maxw:900px;
@@ -273,6 +275,23 @@
   .card-shot{display:flex; align-items:center; padding:16px;}
   .card-shot img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius-img);}
   @media (max-width:760px){.duo, .duo.duo-even, .trio{grid-template-columns:minmax(0,1fr);}}
+
+  /* MAPA DEL MODAL: título, líneas en árbol y dos tarjetas de color */
+  .modal-map{--map-gap:var(--space-sm); margin-top:var(--space-xl);}
+  .map-title{margin-bottom:12px; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:400; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; text-align:center; color:var(--accent-strong);}
+  .map-trunk, .map-bar, .map-drop{display:block; background:var(--line);}
+  .map-trunk, .map-drop{width:2px; height:24px; margin:0 auto; flex-shrink:0;}
+  .map-bar{height:2px; margin:0 calc((100% - var(--map-gap)) / 4 - 1px);} /* del centro de una tarjeta al de la otra */
+  .map-branches{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--map-gap);}
+  .map-branch{display:flex; flex-direction:column; --tone:var(--lav); --tone-soft:var(--lav-soft);}
+  .map-branch.teal{--tone:var(--teal); --tone-soft:var(--teal-soft);}
+  .map-drop{background:var(--tone);}
+  .map-branch .card{flex:1; border-color:var(--tone); background:var(--tone-soft);}
+  .map-label{display:block; margin-bottom:var(--space-sm); font-family:'IBM Plex Mono', monospace; font-size:12px; line-height:1.5; letter-spacing:.06em; text-transform:uppercase; color:var(--tone);}
+  @media (max-width:760px){ /* una columna: la línea baja del título y enlaza las dos tarjetas */
+    .map-trunk, .map-bar{display:none;}
+    .map-branches{grid-template-columns:minmax(0,1fr); gap:0;}
+  }
 
   .nextproj{
     margin-top:70px; padding-top:28px; border-top:1px solid var(--line);
@@ -524,16 +543,29 @@
     </div>
   </div>
 
-  <div class="duo duo-even">
-    <div class="card scroll-reveal" style="--delay:0s">
-      <span class="label label-caps">Por email</span>
-      <h3 class="card-title">Sin sesión iniciada</h3>
-      <p class="card-text">LinkedIn es obligatorio, sin opción de posponer.</p>
+  <div class="modal-map">
+    <div class="scroll-reveal">
+      <h3 class="map-title">El modal tiene dos versiones</h3>
+      <span class="map-trunk" aria-hidden="true"></span>
+      <span class="map-bar" aria-hidden="true"></span>
     </div>
-    <div class="card scroll-reveal" style="--delay:.1s">
-      <span class="label label-caps">Dentro de Magnettu</span>
-      <h3 class="card-title">Con sesión activa</h3>
-      <p class="card-text">Aparece como modal flotante y se puede posponer.</p>
+    <div class="map-branches">
+      <div class="map-branch scroll-reveal" style="--delay:.1s">
+        <span class="map-drop" aria-hidden="true"></span>
+        <div class="card">
+          <span class="map-label">Por email</span>
+          <h4 class="card-title">Sin sesión iniciada</h4>
+          <p class="card-text">LinkedIn es obligatorio, sin opción de posponer.</p>
+        </div>
+      </div>
+      <div class="map-branch teal scroll-reveal" style="--delay:.2s">
+        <span class="map-drop" aria-hidden="true"></span>
+        <div class="card">
+          <span class="map-label">Dentro de Magnettu</span>
+          <h4 class="card-title">Con sesión activa</h4>
+          <p class="card-text">Aparece como modal flotante y se puede posponer.</p>
+        </div>
+      </div>
     </div>
   </div>
 
