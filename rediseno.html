@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <title>Tatiana Marcalla</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" type="image/png" href="imagenes/general/favicon.png">
@@ -11,34 +11,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root, [data-theme="light"]{
-    --bg:#FAFAFC; --dot:#E4E4EC; --ink:#15161A; --muted:#63636D; --muted-soft:#ABABB6;
-    --line:#E4E4EA; --accent:#6B7FD1; --accent-soft:#E8ECFA; --accent-strong:#4A5FE8;
+    --bg:#FAFAFC; --dot:#E4E4EC; --ink:#15161A; --muted:#63636D;
+    --line:#E4E4EA; --accent:#6B7FD1; --accent-soft:#E8ECFA; --accent-strong:#4558E0;
     --coral:#FF6B5C; --coral-soft:#FFEDEA; --mint:#189873; --mint-soft:#E8FBF4;
     --coral-ink:#B23A2C; --coral-line:#FAD0CA; --mint-ink:#0E6B50; --mint-line:#BFEBDC;
-    --bar-1:#7385D8; --bar-2:#4A5BB5; --bar-3:#E95B4C; /* barras del embudo */
     --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); --shot-bg:#E9ECF8; --step-bg:#EDEFFA; color-scheme:light;
   }
   [data-theme="dark"]{
-    --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4; --muted-soft:#6E6A7D;
+    --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4;
     --line:#2E2A38; --accent:#8B85F8; --accent-soft:#262242; --accent-strong:var(--accent);
     --coral:#FF7A6C; --coral-soft:#3A241F; --mint:#22C08E; --mint-soft:#173029;
     --coral-ink:#FF9D92; --coral-line:#5C352D; --mint-ink:#4FD8AC; --mint-line:#24503F;
-    --bar-1:#9A94FA; --bar-2:#6C64DC; --bar-3:#FF7A6C;
-    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); --step-bg:var(--accent-soft); color-scheme:dark;
+    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); --paper-line:#4A4558; --step-bg:var(--accent-soft); color-scheme:dark;
   }
   :root{
-    --radius:22px; --radius-img:14px; --maxw:900px;
+    --radius:22px; --maxw:900px;
     --card-pad:32px;
 
     /* Escala de espaciado — base 8px */
-    --space-xs:8px;   /* elementos muy pegados: gaps internos pequeños */
     --space-sm:16px;  /* dentro de un mismo bloque */
     --space-md:24px;  /* un bloque al siguiente */
     --space-lg:32px;  /* separación notable entre grupos */
     --space-xl:40px;  /* columnas lado a lado (grid/flex de dos columnas) */
     --space-2xl:72px; /* espacio antes de cada título de sección */
+    --gap-card:24px;  /* entre tarjetas, 16px en móvil */
+    --space-group:48px; /* antes de cada subtítulo de grupo */
   }
-  @media (max-width:760px){:root{--card-pad:22px; --space-2xl:52px;}}
+  @media (max-width:760px){:root{--card-pad:22px; --space-2xl:52px; --gap-card:16px;}}
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth; scroll-padding-top:96px;}
   body{
@@ -83,6 +82,11 @@
     content:''; position:absolute; left:0; right:0; bottom:0; height:60%;
     background:linear-gradient(to top, var(--bg), transparent); pointer-events:none;
   }
+  @media (max-width:600px){ /* encuadre centrado en el titular de la imagen */
+    .hero-banner{height:min(260px, 66vw);}
+    .hero-banner img{object-position:36% center;}
+    .hero-banner::after{height:30%;}
+  }
   .cs-cover{padding-top:var(--space-lg);}
 
   /* ===== PIEZAS REUTILIZABLES ===== */
@@ -113,7 +117,7 @@
 
   /* CABECERA: ficha, proceso y resultados */
   .card-sm{padding:16px 18px; border-radius:16px;} /* variante pequeña de .card */
-  .meta-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:var(--space-xl);}
+  .meta-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap-card); margin-top:var(--space-xl);}
   .meta-grid dt{font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
   .meta-grid dd{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); font-weight:500; color:var(--ink);}
 
@@ -144,13 +148,13 @@
     .process-step:last-child{grid-column:1 / -1; justify-self:center; width:calc((100% - var(--gap)) / 2);}
   }
 
-  .result-cards{list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:var(--space-lg);}
+  .result-cards{list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap-card); margin-top:var(--space-lg);}
   .result-cards li{display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.5; color:var(--ink);}
   .result-cards svg{flex-shrink:0; margin-top:2px; color:var(--accent);}
 
   @media (max-width:760px){
-    .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:var(--space-lg);}
-    .result-cards{grid-template-columns:minmax(0,1fr); gap:10px;}
+    .meta-grid{margin-top:var(--space-lg);}
+    .result-cards{grid-template-columns:minmax(0,1fr);}
   }
 
   .cs-divider{border:none; border-top:1px solid var(--line); margin:var(--space-xl) 0;}
@@ -171,8 +175,8 @@
   .section-text{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink);}
 
   /* TARJETAS en dos y tres columnas */
-  .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-sm);}
-  .trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-sm); margin-top:var(--space-md);}
+  .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap-card);}
+  .trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap-card); margin-top:var(--space-md);}
   .duo .label, .trio .label{margin-bottom:var(--space-sm);}
   .label-caps{letter-spacing:.06em; text-transform:uppercase;}
   .card-title{font-family:'Space Grotesk', sans-serif; font-size:var(--fs-card); font-weight:700; line-height:var(--lh-card); letter-spacing:-0.01em; margin-bottom:12px;}
@@ -182,7 +186,7 @@
   @media (max-width:760px){.duo, .trio{grid-template-columns:minmax(0,1fr);}}
 
   /* PREGUNTA CLAVE */
-  .key-question{margin:var(--space-md) 0 0; padding:clamp(32px,5vw,52px) clamp(22px,6vw,64px); text-align:center; background:var(--accent-soft); border-radius:32px;}
+  .key-question{margin:var(--gap-card) 0 0; padding:clamp(32px,5vw,52px) clamp(22px,6vw,64px); text-align:center; background:var(--accent-soft); border-radius:32px;}
   .key-question p{max-width:58ch; margin:0 auto; font-size:clamp(17px,2.1vw,20px); line-height:1.6; font-style:italic; color:var(--ink); text-wrap:pretty;}
 
   /* INSIGHTS: avisos con borde de color dentro de una tarjeta */
@@ -194,7 +198,7 @@
   .insight-notes li{padding:14px 16px; border-left:3px solid var(--tone); border-radius:0 12px 12px 0; background:var(--tone-soft); font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--ink);}
 
   /* ENLACE A DOCUMENTO: toda la tarjeta es clicable */
-  .doc-card{display:flex; align-items:center; gap:18px; margin-top:var(--space-sm); padding:20px 24px; text-decoration:none;}
+  .doc-card{display:flex; align-items:center; gap:18px; margin-top:var(--gap-card); padding:20px 24px; text-decoration:none;}
   .doc-card:hover{border-color:var(--accent);}
   .doc-card .label{flex-shrink:0;}
   .doc-card strong{display:block; font-family:'Space Grotesk', sans-serif; font-size:var(--fs-h3); font-weight:700; line-height:var(--lh-h3); margin-bottom:4px;}
@@ -220,7 +224,7 @@
     .compare table, .compare tbody, .compare tr, .compare tbody th, .compare tbody td{display:block;}
     .compare thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
     .compare tr{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
-    .compare tr + tr{margin-top:var(--space-sm);}
+    .compare tr + tr{margin-top:var(--gap-card);}
     .compare tbody th{padding:18px 20px 14px; border-top:0; font-family:'Space Grotesk', sans-serif; font-size:var(--fs-h3); font-weight:700;}
     .compare tbody td{padding:12px 20px; font-size:var(--fs-body-sm);}
     .compare tbody td::before{content:attr(data-label); display:block; margin-bottom:2px; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:400; color:var(--muted);}
@@ -273,7 +277,7 @@
   @media (max-width:600px){.embed{aspect-ratio:3/4;}}
 
   /* FRASE DESTACADA entre dos líneas y BLOQUE LAVANDA con borde */
-  .card-wide{margin-top:var(--space-sm);}
+  .card-wide{margin-top:var(--gap-card);}
   .card-wide .label{margin-bottom:var(--space-sm);}
   .statement{
     margin:var(--space-xl) 0; padding:var(--space-lg) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
@@ -287,7 +291,6 @@
   /* CAPTURA enmarcada a todo el ancho, LISTA de hallazgos y tarjetas de cambio */
   .shot-frame{margin-top:var(--space-md); padding:clamp(10px,2.4vw,24px); background:var(--shot-bg); border:1px solid var(--line); border-radius:var(--radius);}
   .shot-frame img{display:block; width:100%;}
-  .side-note + .card-wide{margin-top:var(--space-md);}
   .findings{display:grid; gap:14px; padding-left:20px; font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink);}
   .findings li{padding-left:4px;}
   .findings li::marker{color:var(--accent);}
@@ -296,17 +299,59 @@
   .trio .card-title{font-size:var(--fs-h3); line-height:var(--lh-h3); margin-bottom:8px;}
 
   /* DECISIONES: etiqueta, título, texto, captura y principio aplicado */
-  .stage-label{margin:var(--space-lg) 0 var(--space-sm); font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); font-weight:400; line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .decision + .decision{margin-top:var(--space-md);}
+  .stage-label{margin:var(--space-group) 0 var(--space-sm); font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; line-height:var(--lh-h3); letter-spacing:-0.01em; color:var(--ink);}
+  .decision .card-title{font-size:18px; line-height:var(--lh-h3); margin-bottom:8px;}
+  @media (max-width:760px){.decision .card-title{font-size:16px;}}
+  .decision + .decision{margin-top:var(--gap-card);}
   .decision .label{margin-bottom:var(--space-sm);}
   .decision .shot-frame{padding:clamp(6px,1.2vw,12px); border-radius:16px;}
   .shot-trim{position:relative; overflow:hidden;} /* oculta el margen transparente del archivo, sin cortar contenido */
   .shot-trim img{position:absolute; max-width:none; width:var(--w); left:var(--x); top:var(--y);}
+  .shot-trim .zoom-btn{position:absolute; inset:0; height:100%;} /* el botón de ampliar ocupa justo la zona visible */
   .shot-paper{padding:clamp(6px,1.2vw,12px); border-radius:10px; background:#F5F5F7;} /* fondo claro fijo en los dos temas, para capturas transparentes con texto negro */
   .shot-paper img{border-radius:6px;}
+  /* En oscuro, los bloques claros bajan de blanco a gris suave */
+  [data-theme="dark"] .shot-paper{background:#E4E4EC; border:1px solid var(--paper-line);}
+  [data-theme="dark"] .shot-paper > img, [data-theme="dark"] .shot-paper > .zoom-btn > img{mix-blend-mode:multiply;} /* su fondo blanco toma el gris del marco */
+  [data-theme="dark"] .shot-soft{border-color:var(--paper-line);}
+  [data-theme="dark"] .shot-soft img{filter:brightness(.93);}
+  [data-theme="dark"] .embed{background:#E4E4EC; border-color:var(--paper-line);}
+  [data-theme="dark"] .embed iframe{filter:brightness(.94);}
   .principle{margin-top:var(--space-sm); padding:14px 18px; border-left:3px solid var(--accent); border-radius:0 12px 12px 0; background:var(--accent-soft);}
   .principle-label{display:block; margin-bottom:4px; font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong);}
   .principle p{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--ink);}
+
+  /* DECISIONES EN COLUMNAS: cada parte (etiqueta, imagen, título, texto y principio) ocupa la misma fila en todas las tarjetas */
+  .decision-grid{display:grid; gap:var(--gap-card);}
+  .decision-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .decision-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .decision-grid .decision{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; margin:0; padding:20px;}
+  .decision-grid .label{justify-self:start; align-self:start; margin-bottom:14px;}
+  .decision-grid .shot-frame{margin:0 0 18px; padding:8px; border-radius:14px;}
+  .shot-fit{aspect-ratio:16/9;} /* misma proporción para todas, con la imagen entera y centrada */
+  .shot-fit .zoom-btn{height:100%;}
+  .shot-fit img{width:100%; height:100%; object-fit:contain;}
+  .decision-grid .card-text{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm);}
+  .decision-grid .principle{padding:12px 14px;}
+  .decision-grid .zoom-icon{width:22px; height:22px; right:3px; bottom:3px;}
+  .decision-grid .zoom-icon svg{width:12px; height:12px;}
+  @supports not (grid-template-rows:subgrid){ /* respaldo: alturas mínimas y principio pegado abajo */
+    .decision-grid .decision{display:flex; flex-direction:column; grid-row:auto;}
+    .decision-grid .label{align-self:flex-start;}
+    .decision-grid .principle{margin-top:auto;}
+    @media (min-width:601px){
+      .decision-grid .card-title{min-height:2.6em;}
+      .decision-grid .card-text{min-height:6em; margin-bottom:var(--space-sm);}
+      .decision-grid.cols-3 .card-text{min-height:9em;}
+    }
+  }
+  @media (max-width:900px){
+    .decision-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .decision-grid.cols-3 .decision:last-child{grid-column:1 / -1;}
+  }
+  @media (max-width:600px){
+    .decision-grid.cols-3, .decision-grid.cols-2{grid-template-columns:minmax(0,1fr);}
+  }
 
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
@@ -346,10 +391,13 @@
   @media (max-width:760px){.nextproj{flex-direction:column; align-items:flex-start; gap:16px;}}
 </style>
 <link rel="stylesheet" href="tipografia.css">
+<link rel="stylesheet" href="zoom.css">
 <script>
   (function(){
     var saved = localStorage.getItem('theme');
-    document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+    var theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('meta[name="color-scheme"]').content = theme;
   })();
 </script>
 </head>
@@ -372,12 +420,12 @@
 </header>
 
 <div class="hero-banner">
-  <img src="imagenes/bumble/ligeras/portada-bumble-proyecto.webp" width="1920" height="540" alt="Imagen de portada — Rediseño de Bumble">
+  <img src="imagenes/bumble/ligeras/portada-bumble-proyecto.webp" width="1920" height="540" alt="Imagen de portada del rediseño de Bumble">
 </div>
 
 <main>
   <div class="cs-cover">
-    <div class="cs-cover-text scroll-reveal">
+    <div class="scroll-reveal">
       <span class="cs-tag label">Case study · Finalizado</span>
       <h1 class="cs-title">Rediseño de Bumble, del match visual al match compartido</h1>
       <p class="cs-sub">Rediseño completo del perfil, el match, el chat y la organización de la cita en Bumble, a partir de research directo con usuarios.</p>
@@ -431,7 +479,7 @@
 
   <div class="phase-title scroll-reveal">
     <span class="phase-label">Research y diseño</span>
-    <h2 class="phase-h">Entender el problema antes de diseñar</h2>
+    <h2>Entender el problema antes de diseñar</h2>
   </div>
 
   <h3 class="section-title scroll-reveal">Contexto y problema</h3>
@@ -607,13 +655,13 @@
 
   <div class="phase-title scroll-reveal">
     <span class="phase-label">Prototipo y validación</span>
-    <h2 class="phase-h">De la idea al prototipo probado</h2>
+    <h2>De la idea al prototipo probado</h2>
   </div>
 
   <h3 class="section-title scroll-reveal">Test de usabilidad</h3>
   <p class="section-text scroll-reveal">Para testear con usuarios reales, construí un prototipo interactivo en HTML con ayuda de IA, no una pieza de producción, sino una herramienta rápida para observar cómo navegaba la gente de verdad. Tiene algunos fallos visuales y de flujo, priorizar velocidad de iteración sobre acabado fue una decisión consciente.</p>
-  <div class="shot-frame scroll-reveal">
-    <img src="imagenes/bumble/ligeras/imagen-bumble-test.webp" width="1600" height="853" alt="Test de usabilidad — prototipo interactivo" loading="lazy" decoding="async">
+  <div class="shot-frame shot-soft scroll-reveal">
+    <img data-zoom src="imagenes/bumble/ligeras/imagen-bumble-test.webp" width="1600" height="853" alt="Test de usabilidad con el prototipo interactivo" loading="lazy" decoding="async">
   </div>
   <p class="side-note">Prototipo interactivo construido con IA para el test de usabilidad.</p>
   <div class="card card-wide scroll-reveal">
@@ -648,22 +696,23 @@
   <h3 class="section-title scroll-reveal">Cómo fue evolucionando</h3>
   <p class="section-text scroll-reveal">El diseño pasó por varias versiones antes de llegar a la actual, y cada cambio surgió de algo concreto que salió en los tests de usabilidad, no de intuición sin contrastar.</p>
 
-  <h4 class="stage-label scroll-reveal">Fase 1 · Perfil y descubrimiento</h4>
+  <h4 class="stage-label scroll-reveal">Perfil y descubrimiento</h4>
+  <div class="decision-grid cols-3">
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 1</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion1.webp" width="1600" height="959" alt="Modal de novedad y buscador de planes" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Buscador de planes en el modal de novedad</h5>
     <p class="card-text">Al abrir Bumble, con cuenta ya creada, aparece un modal de novedad con un botón “Ver cómo funciona”, que despliega las opciones, incluyendo el buscador de planes.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:1300/784; --w:184.62%; --x:-42.31%; --y:-17.86%"><img src="imagenes/bumble/ligeras/bumble-desicion1.webp" width="2400" height="1060" alt="Modal de novedad y buscador de planes" loading="lazy" decoding="async"></div>
-    </div>
   </article>
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 2</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion2.webp" width="2200" height="963" alt="Posición del banner Match de plan en cuatro pantallas, Bumble, primera versión, segunda versión y versión final" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Posición del banner “Match de plan”</h5>
     <p class="card-text">Abajo, luego arriba, y de nuevo abajo. Ninguna posición resolvía el problema, la gente seguía sin notar el banner antes de dar like.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:2184/973; --w:109.89%; --x:-0.92%; --y:-15.93%"><img src="imagenes/bumble/ligeras/bumble-desicion2.webp" width="2400" height="1178" alt="Comparativa de las 3 posiciones del banner Match de plan" loading="lazy" decoding="async"></div>
-    </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
       <p>Antes de mover un elemento de sitio, hay que descartar que el problema sea de jerarquía visual y no de posición.</p>
@@ -671,25 +720,27 @@
   </article>
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 3</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion3.webp" width="1600" height="1308" alt="Card de match de plan dentro del perfil" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Card “Match de plan” dentro del perfil</h5>
     <p class="card-text">No existía en las dos primeras versiones, se añadió en la tercera al observar que la gente sí se detenía a mirar el perfil completo antes de decidir.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:1100/803; --w:218.18%; --x:-58.91%; --y:-4.36%"><img src="imagenes/bumble/ligeras/bumble-desicion3.webp" width="2400" height="898" alt="Card de match de plan dentro del perfil" loading="lazy" decoding="async"></div>
-    </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
       <p>Cuando un mensaje clave depende de un único punto del recorrido, conviene reforzarlo en más de un momento del flujo.</p>
     </div>
   </article>
+  </div>
 
-  <h4 class="stage-label scroll-reveal">Fase 2 · Chat</h4>
+  <h4 class="stage-label scroll-reveal">Chat</h4>
+  <div class="decision-grid cols-2">
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 4</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion4.webp" width="2400" height="843" alt="Chat con el banner y el modal de plan" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Disparador del modal en el chat</h5>
     <p class="card-text">Las primeras versiones lo mostraban nada más entrar al chat. En la versión final aparece tras cierta cantidad de mensajes, porque varios testers sentían que se les proponía un plan antes incluso de conocerse.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:2323/843; --w:103.31%; --x:-1.94%; --y:-11.86%"><img src="imagenes/bumble/ligeras/bumble-desicion4.webp" width="2400" height="1000" alt="Chat con el banner y el modal de plan" loading="lazy" decoding="async"></div>
-    </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
       <p>El timing de una interacción puede ser tan importante como su contenido.</p>
@@ -697,19 +748,19 @@
   </article>
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 5</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion5.webp" width="2200" height="944" alt="Modal tipo bottom sheet" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Modal tipo bottom sheet, no pantalla completa</h5>
     <p class="card-text">Sigue el patrón visual de los modales de Bumble. Prioricé la consistencia con la app sobre una solución propia.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:1823/803; --w:131.65%; --x:-10.42%; --y:-18.06%"><img src="imagenes/bumble/ligeras/bumble-desicion5.webp" width="2400" height="1083" alt="Modal tipo bottom sheet" loading="lazy" decoding="async"></div>
-    </div>
   </article>
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 6</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="1600" height="1013" alt="Los tres botones de respuesta al plan" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Copy del tercer botón, de “Ahora no” a “Prefiero seguir hablando”</h5>
     <p class="card-text">Varios testers interpretaron “Ahora no” como un rechazo, alguno llegó a pensar que borraría el chat.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:1600/980; --w:150.00%; --x:-25.00%; --y:-20.92%"><img src="imagenes/bumble/ligeras/bumble-desicion6.webp" width="2400" height="1340" alt="Los tres botones de respuesta al plan" loading="lazy" decoding="async"></div>
-    </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
       <p>El copy de una opción negativa comunica tanto como su función.</p>
@@ -717,16 +768,17 @@
   </article>
   <article class="card decision scroll-reveal">
     <span class="label label-caps">Decisión 7</span>
+    <div class="shot-frame">
+      <div class="shot-fit"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicion7.webp" width="1600" height="1276" alt="Confirmación de match mutuo dentro del chat" loading="lazy" decoding="async"></div>
+    </div>
     <h5 class="card-title">Confirmación de match mutuo dentro del chat</h5>
     <p class="card-text">No existía en las primeras versiones. En los tests, la gente no se daba cuenta de que, tras el “me apunto” de ambos, ya podían organizar el plan libremente.</p>
-    <div class="shot-frame">
-      <div class="shot-trim" style="aspect-ratio:1300/900; --w:184.62%; --x:-42.46%; --y:-8.33%"><img src="imagenes/bumble/ligeras/bumble-desicion7.webp" width="2400" height="1112" alt="Confirmación de match mutuo dentro del chat" loading="lazy" decoding="async"></div>
-    </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
       <p>Un sistema silencioso solo funciona si el “sí” mutuo es igual de explícito.</p>
     </div>
   </article>
+  </div>
 
   <h3 class="section-title scroll-reveal">UI</h3>
   <article class="card decision scroll-reveal">
@@ -734,7 +786,7 @@
     <h4 class="card-title">Un verde justificado por función</h4>
     <p class="card-text">Bumble no tiene ningún tono verde en su paleta, así que introducir uno nuevo tenía que estar justificado por una necesidad funcional, no por preferencia estética.</p>
     <div class="shot-frame">
-      <div class="shot-paper"><div class="shot-trim" style="aspect-ratio:2224/850; --w:107.91%; --x:-4.50%; --y:-10.59%"><img src="imagenes/bumble/ligeras/bumble-desicionColor.webp" width="2400" height="1127" alt="Escala de verdes explorada, con los dos tonos finales seleccionados" loading="lazy"></div></div>
+      <div class="shot-paper"><div class="shot-trim" style="aspect-ratio:2224/850; --w:107.91%; --x:-4.50%; --y:-10.59%"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicionColor.webp" width="2400" height="1127" alt="Escala de verdes explorada, con los dos tonos finales seleccionados" loading="lazy"></div></div>
     </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
@@ -746,7 +798,7 @@
     <h4 class="card-title">Poppins como alternativa pública</h4>
     <p class="card-text">Bumble Sans, la tipografía de la marca, es un asset privado. Elegí Poppins no por parecido superficial, sino por compartir la misma geometría redondeada que le da su personalidad cercana.</p>
     <div class="shot-frame">
-      <div class="shot-paper"><div class="shot-trim" style="aspect-ratio:1280/980; --w:187.50%; --x:-43.75%; --y:-8.16%"><img src="imagenes/bumble/ligeras/bumble-desicionFuente.webp" width="2400" height="1127" alt="Comparativa tipográfica y elección de Poppins como alternativa" loading="lazy"></div></div>
+      <div class="shot-paper"><div class="shot-trim" style="aspect-ratio:1280/980; --w:187.50%; --x:-43.75%; --y:-8.16%"><img data-zoom src="imagenes/bumble/ligeras/bumble-desicionFuente.webp" width="2400" height="1127" alt="Comparativa tipográfica y elección de Poppins como alternativa" loading="lazy"></div></div>
     </div>
   </article>
   <article class="card decision scroll-reveal">
@@ -754,7 +806,7 @@
     <h4 class="card-title">Componentes propios del rediseño</h4>
     <p class="card-text">En vez de partir de un kit genérico, construí los componentes específicos de este rediseño, el banner de match, los chips de planes y los estados del modal de doble opt-in.</p>
     <div class="shot-frame">
-      <div class="shot-paper"><img src="imagenes/bumble/ligeras/bumble-designSytem.webp" width="2400" height="1615" alt="Librería de componentes del rediseño" loading="lazy"></div>
+      <div class="shot-paper"><img data-zoom src="imagenes/bumble/ligeras/bumble-designSytem.webp" width="2400" height="1615" alt="Librería de componentes del rediseño" loading="lazy"></div>
     </div>
     <div class="principle">
       <span class="principle-label">Principio aplicado</span>
@@ -835,6 +887,7 @@
   if(!toggle) return;
   function applyTheme(theme){
     document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('meta[name="color-scheme"]').content = theme;
     toggle.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     localStorage.setItem('theme', theme);
   }
@@ -865,6 +918,7 @@
 })();
 </script>
 
+<script src="zoom.js"></script>
 <script src="cookies.js"></script>
 </body>
 </html>

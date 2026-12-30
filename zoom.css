@@ -1,0 +1,40 @@
+/* AMPLIAR IMÁGENES, se usa con zoom.js
+   Toma los colores del tema de la página. Los valores tras la coma son de reserva. */
+.zoom-btn{display:block; position:relative; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:zoom-in;}
+.zoom-btn > img{display:block;}
+.zoom-btn:focus-visible{outline:none;}
+.zoom-btn:focus-visible::before{ /* foco por dentro, para que ningún marco lo corte */
+  content:''; position:absolute; inset:0; z-index:1; border:3px solid var(--accent-strong, #4558E0); border-radius:8px; box-shadow:inset 0 0 0 2px #FFFFFF; pointer-events:none;
+}
+.zoom-icon{
+  position:absolute; right:8px; bottom:8px; z-index:1; display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%;
+  background:var(--card, #FFFFFF); border:1px solid var(--line, #E4E4EA); color:var(--ink, #15161A); opacity:.88; transition:opacity .15s; pointer-events:none;
+}
+.zoom-btn:hover .zoom-icon{opacity:1;}
+
+.zoom-view{position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; background:rgba(12,10,16,.88); color:var(--ink, #15161A);}
+.zoom-view::backdrop{background:none;}
+.zoom-scroll{width:100%; height:100%; overflow:auto; overscroll-behavior:contain;}
+.zoom-stage{--pad:24px; display:flex; width:max-content; min-width:100%; min-height:100%; padding:76px var(--pad) var(--pad);}
+.zoom-frame{ /* fondo claro fijo: hay capturas transparentes con texto negro */
+  flex:none; position:relative; display:block; margin:auto; padding:0; border:0; border-radius:10px; overflow:hidden; background:#F5F5F7; cursor:zoom-in;
+}
+.zoom-frame.is-detail{cursor:zoom-out;}
+.zoom-frame img{position:absolute; display:block; max-width:none; height:auto;}
+.zoom-close{
+  position:absolute; top:16px; right:24px; z-index:2; display:flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border-radius:50%;
+  background:var(--card, #FFFFFF); border:1px solid var(--line, #E4E4EA); color:var(--ink, #15161A); cursor:pointer;
+}
+.zoom-close:hover{border-color:var(--accent, #6B7FD1);}
+.zoom-close:focus-visible, .zoom-frame:focus-visible{outline:3px solid #FFFFFF; outline-offset:3px;}
+@media (max-width:760px){
+  .zoom-icon{width:26px; height:26px; right:6px; bottom:6px;}
+  .zoom-stage{--pad:16px;}
+  .zoom-close{right:16px;}
+}
+@media (prefers-reduced-motion: no-preference){
+  .zoom-view[open]{animation:zoom-in-view .2s ease-out;}
+  .zoom-view[open] .zoom-stage{animation:zoom-in-stage .2s ease-out;}
+}
+@keyframes zoom-in-view{from{opacity:0;}}
+@keyframes zoom-in-stage{from{transform:scale(.98);}}
