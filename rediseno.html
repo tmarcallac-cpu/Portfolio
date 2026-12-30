@@ -302,6 +302,8 @@
   .decision .shot-frame{padding:clamp(6px,1.2vw,12px); border-radius:16px;}
   .shot-trim{position:relative; overflow:hidden;} /* oculta el margen transparente del archivo, sin cortar contenido */
   .shot-trim img{position:absolute; max-width:none; width:var(--w); left:var(--x); top:var(--y);}
+  .shot-paper{padding:clamp(6px,1.2vw,12px); border-radius:10px; background:#F5F5F7;} /* fondo claro fijo en los dos temas, para capturas transparentes con texto negro */
+  .shot-paper img{border-radius:6px;}
   .principle{margin-top:var(--space-sm); padding:14px 18px; border-left:3px solid var(--accent); border-radius:0 12px 12px 0; background:var(--accent-soft);}
   .principle-label{display:block; margin-bottom:4px; font-family:'IBM Plex Mono', monospace; font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong);}
   .principle p{font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--ink);}
@@ -309,7 +311,6 @@
   main img{height:auto;} /* mantiene la proporción con width y height en el HTML */
 
   /* ===== RESTO DE LA PÁGINA, estilo anterior, se rediseña en los próximos pasos ===== */
-  .callout{--radius:5px;}
 
   h3.sub-h{font-family:'Space Grotesk', sans-serif; font-size:19px; margin:44px 0 12px;}
   .prose{font-size:15.5px; color:var(--ink);}
@@ -321,11 +322,6 @@
   .prose li:last-child{margin-bottom:0;}
 
 
-  .callout{
-    border:1px solid var(--accent); background:var(--accent-soft); padding:20px 22px; border-radius:var(--radius);
-    margin:28px 0; font-size:14.5px;
-  }
-  .callout .callout-label{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:8px;}
 
   .flow{display:flex; flex-direction:column; align-items:center; gap:0; margin:26px 0 8px;}
   .flow-box{width:100%; max-width:480px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 22px; text-align:center;}
@@ -765,27 +761,39 @@
     </div>
   </article>
 
-  <h3 class="sub-h">UI</h3>
-
-  <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">1. Color</h4>
-  <p class="prose">Bumble no tiene ningún tono verde en su paleta de marca, así que introducir uno nuevo tenía que estar justificado por una necesidad funcional, no por preferencia estética.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    Cuando un elemento necesita comunicar un estado, el color de marca no siempre es la mejor herramienta, porque compite con sus otros usos (CTA, badges). Un color semántico dedicado evita esa ambigüedad.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-desicionColor.webp" width="2400" height="1127" alt="Escala de verdes explorada, con los dos tonos finales seleccionados" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;" loading="lazy">
-
-  <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">2. Tipografía</h4>
-  <p class="prose">Bumble Sans, la tipografía de la marca, es un asset privado. Elegí Poppins como alternativa pública, no por parecido superficial, sino por compartir la misma geometría redondeada que le da su personalidad cercana.</p>
-  <img src="imagenes/bumble/ligeras/bumble-desicionFuente.webp" width="2400" height="1127" alt="Comparativa tipográfica y elección de Poppins como alternativa" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;" loading="lazy">
-
-  <h4 style="font-family:'Space Grotesk', sans-serif; font-size:16px; margin:32px 0 14px;">3. Design system y componentes</h4>
-  <p class="prose">En vez de partir de un kit genérico, construí los componentes específicos de este rediseño, el banner de match, los chips de planes, y los estados del modal de doble opt-in.</p>
-  <div class="callout">
-    <span class="callout-label">Principio aplicado</span>
-    Un design system documenta el criterio detrás de cada decisión repetible, no solo estilos. Cada estado tiene una razón de ser propia, no heredada de un patrón ajeno.
-  </div>
-  <img src="imagenes/bumble/ligeras/bumble-designSytem.webp" width="2400" height="1615" alt="Librería de componentes del rediseño" style="width:100%; border-radius:5px; margin:8px 0 8px; display:block;" loading="lazy">
+  <h3 class="section-title scroll-reveal">UI</h3>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">1 · Color</span>
+    <h4 class="card-title">Un verde justificado por función</h4>
+    <p class="card-text">Bumble no tiene ningún tono verde en su paleta, así que introducir uno nuevo tenía que estar justificado por una necesidad funcional, no por preferencia estética.</p>
+    <div class="shot-frame">
+      <div class="shot-paper"><div class="shot-trim" style="aspect-ratio:2224/850; --w:107.91%; --x:-4.50%; --y:-10.59%"><img src="imagenes/bumble/ligeras/bumble-desicionColor.webp" width="2400" height="1127" alt="Escala de verdes explorada, con los dos tonos finales seleccionados" loading="lazy"></div></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>Cuando un elemento necesita comunicar un estado, el color de marca no siempre es la mejor herramienta, porque compite con sus otros usos.</p>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">2 · Tipografía</span>
+    <h4 class="card-title">Poppins como alternativa pública</h4>
+    <p class="card-text">Bumble Sans, la tipografía de la marca, es un asset privado. Elegí Poppins no por parecido superficial, sino por compartir la misma geometría redondeada que le da su personalidad cercana.</p>
+    <div class="shot-frame">
+      <div class="shot-paper"><div class="shot-trim" style="aspect-ratio:1280/980; --w:187.50%; --x:-43.75%; --y:-8.16%"><img src="imagenes/bumble/ligeras/bumble-desicionFuente.webp" width="2400" height="1127" alt="Comparativa tipográfica y elección de Poppins como alternativa" loading="lazy"></div></div>
+    </div>
+  </article>
+  <article class="card decision scroll-reveal">
+    <span class="label label-caps">3 · Design system</span>
+    <h4 class="card-title">Componentes propios del rediseño</h4>
+    <p class="card-text">En vez de partir de un kit genérico, construí los componentes específicos de este rediseño, el banner de match, los chips de planes y los estados del modal de doble opt-in.</p>
+    <div class="shot-frame">
+      <div class="shot-paper"><img src="imagenes/bumble/ligeras/bumble-designSytem.webp" width="2400" height="1615" alt="Librería de componentes del rediseño" loading="lazy"></div>
+    </div>
+    <div class="principle">
+      <span class="principle-label">Principio aplicado</span>
+      <p>Un design system documenta el criterio detrás de cada decisión repetible, no solo estilos.</p>
+    </div>
+  </article>
 
   <h3 class="sub-h">Prueba el prototipo final</h3>
 
