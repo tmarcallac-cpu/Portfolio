@@ -15,7 +15,7 @@
     --coral:#FF6B5C; --coral-soft:#FFEDEA; --mint:#189873; --mint-soft:#E8FBF4;
     --coral-ink:#B23A2C; --coral-line:#FAD0CA; --mint-ink:#0E6B50; --mint-line:#BFEBDC;
     --bar-1:#7385D8; --bar-2:#4A5BB5; --bar-3:#E95B4C; /* barras del embudo */
-    --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); --shot-bg:#E9ECF8; color-scheme:light;
+    --card:#FFFFFF; --bar-bg:rgba(255,255,255,.78); --shot-bg:#E9ECF8; --step-bg:#EDEFFA; color-scheme:light;
   }
   [data-theme="dark"]{
     --bg:#151318; --dot:#26212F; --ink:#F4F2ED; --muted:#B7B2C4; --muted-soft:#6E6A7D;
@@ -23,7 +23,7 @@
     --coral:#FF7A6C; --coral-soft:#3A241F; --mint:#22C08E; --mint-soft:#173029;
     --coral-ink:#FF9D92; --coral-line:#5C352D; --mint-ink:#4FD8AC; --mint-line:#24503F;
     --bar-1:#9A94FA; --bar-2:#6C64DC; --bar-3:#FF7A6C;
-    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); color-scheme:dark;
+    --card:#1D1A24; --bar-bg:rgba(29,26,36,.86); --shot-bg:var(--bg); --step-bg:var(--accent-soft); color-scheme:dark;
   }
   :root{
     --radius:22px; --radius-img:14px; --maxw:900px;
@@ -130,8 +130,55 @@
   .meta-grid dt{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
   .meta-grid dd{font-size:15px; line-height:1.45; font-weight:500; color:var(--ink);}
 
-  .chips{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--space-sm);}
-  .chips li{padding:6px 14px; border:1px solid var(--line); border-radius:100px; background:var(--card); font-size:13.5px; line-height:1.5; color:var(--ink);}
+  /* PROCESO: mismas clases que "Mi proceso de diseño" en la home, aquí en una fila que se desplaza */
+  .process-block{margin-top:var(--space-xl);}
+  .process-block .label{margin-bottom:var(--space-md); font-weight:400;}
+  .process-frame{position:relative; border-radius:16px;}
+  .process-frame:has(.process-scroll:focus-visible){outline:2px solid var(--accent); outline-offset:6px;}
+  .process-scroll{
+    overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scroll-snap-type:x mandatory;
+    scrollbar-width:none; outline:none; -webkit-overflow-scrolling:touch;
+  }
+  .process-scroll::-webkit-scrollbar{display:none;}
+  .process{
+    --circle:68px; --gap:24px; --step:170px;
+    list-style:none; position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:var(--step); gap:var(--gap); width:max-content;
+  }
+  .process::before{ /* línea punteada: del centro del primer círculo al del último */
+    content:''; position:absolute; top:calc(var(--circle) / 2 - 1px); left:calc(var(--step) / 2); right:calc(var(--step) / 2);
+    border-top:2px dotted var(--line);
+  }
+  .process-step{position:relative; text-align:center; scroll-snap-align:start;}
+  .process-icon{
+    position:relative; display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-sm);
+    width:var(--circle); height:var(--circle); border-radius:50%; background:var(--step-bg); color:var(--accent-strong);
+  }
+  .process-num{display:block; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-strong); margin-bottom:4px;}
+  .process-step h3{font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:700; line-height:1.3; margin-bottom:6px;}
+  .process-step p{font-size:14px; line-height:1.5; color:var(--muted);}
+
+  /* desvanecido en los bordes: solo cuando queda contenido hacia ese lado */
+  .process-frame::before, .process-frame::after{
+    content:''; position:absolute; top:0; bottom:0; width:72px; z-index:1; pointer-events:none; opacity:0; transition:opacity .25s ease;
+  }
+  .process-frame::before{left:0; background:linear-gradient(to right, var(--bg), transparent);}
+  .process-frame::after{right:0; background:linear-gradient(to left, var(--bg), transparent);}
+  .process-frame.can-prev::before, .process-frame.can-next::after{opacity:1;}
+
+  .process-arrow{
+    position:absolute; top:calc(68px / 2 - 20px); z-index:2; display:flex; align-items:center; justify-content:center;
+    width:40px; height:40px; padding:0; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    cursor:pointer; transition:opacity .25s ease, border-color .2s ease, color .2s ease;
+  }
+  .process-arrow.prev{left:-20px;}
+  .process-arrow.next{right:-20px;}
+  .process-arrow:hover{border-color:var(--accent); color:var(--accent-strong);}
+  .process-arrow:disabled{opacity:0; pointer-events:none;}
+  @media (max-width:760px){
+    .process-block{margin-top:var(--space-lg);}
+    .process-frame::before, .process-frame::after{width:44px;}
+    .process-arrow{display:none;}
+  }
 
   .result-cards{list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:var(--space-lg);}
   .result-cards li{display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.5; color:var(--ink);}
@@ -277,13 +324,65 @@
       <div class="card card-sm scroll-reveal" style="--delay:0.22s"><dt>Herramientas</dt><dd>Figma, Claude</dd></div>
       <div class="card card-sm scroll-reveal" style="--delay:0.28s"><dt>Equipo</dt><dd>1 CPO · 2 Developers · 1 Product Designer</dd></div>
     </dl>
-    <ul class="chips scroll-reveal" style="--delay:.3s" aria-label="Scope">
-      <li>1. Research</li>
-      <li>2. Arquitectura del flujo</li>
-      <li>3. Diseño de interacción</li>
-      <li>4. Timelines de diseño</li>
-      <li>5. Traspaso a desarrollo</li>
-    </ul>
+    <div class="process-block scroll-reveal" style="--delay:.3s">
+      <h2 class="label label-caps">Proceso en este proyecto</h2>
+      <div class="process-frame" id="processFrame">
+        <button class="process-arrow prev" type="button" aria-label="Paso anterior" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="process-scroll" tabindex="0" role="region" aria-label="Proceso del proyecto">
+          <ol class="process">
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+              <span class="process-num">01</span>
+              <h3>Research</h3>
+              <p>Sesiones con una agencia real que ya usaba la herramienta.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
+              <span class="process-num">02</span>
+              <h3>Arquitectura del flujo</h3>
+              <p>Perfiles personales, empresa y grupos, cada uno en su sección.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h5"/><path d="M12 11l9 3.6-3.9 1.5L15.6 20 12 11z"/></svg></div>
+              <span class="process-num">03</span>
+              <h3>Diseño de interacción</h3>
+              <p>De 4 tabs a un modal único, y de ahí a 3 pasos guiados.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9L11 4z"/><path d="M19 3v4M17 5h4M19 17v4M17 19h4"/></svg></div>
+              <span class="process-num">04</span>
+              <h3>Prototipo con IA</h3>
+              <p>Capturas de Figma convertidas en prototipo con Claude.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6A6.5 6.5 0 0 1 21.5 20"/></svg></div>
+              <span class="process-num">05</span>
+              <h3>Test con usuarios</h3>
+              <p>Feedback real en cada ronda de iteración.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l4.5-4H20a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M8.5 10.5l2.3 2.3 4.7-4.6"/></svg></div>
+              <span class="process-num">06</span>
+              <h3>Viabilidad con desarrollo</h3>
+              <p>Se lo enseñaba al equipo para ver si era viable, y ajustaba el diseño.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></div>
+              <span class="process-num">07</span>
+              <h3>Del diseño a código</h3>
+              <p>El modal de invitación llevado a código real con Claude Code y Cursor.</p>
+            </li>
+            <li class="process-step">
+              <div class="process-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6.5 11h2.7l1.8-3.4 2.4 5.6 1.6-2.2h2.5"/></svg></div>
+              <span class="process-num">08</span>
+              <h3>Validación en producción</h3>
+              <p>Sesiones reales grabadas en Datadog.</p>
+            </li>
+          </ol>
+        </div>
+        <button class="process-arrow next" type="button" aria-label="Paso siguiente" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
     <ul class="result-cards">
       <li class="card card-sm scroll-reveal" style="--delay:0.00s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Reduje el flujo de un modal confuso a 3 pasos guiados</span></li>
       <li class="card card-sm scroll-reveal" style="--delay:0.06s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Automaticé la conexión de LinkedIn con una sola pregunta nueva</span></li>
@@ -504,6 +603,38 @@
     });
   }, {threshold:0.05, rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(el){ observer.observe(el); });
+})();
+</script>
+
+<script>
+/* Proceso: flechas y desvanecido según la posición del scroll */
+(function(){
+  var frame = document.getElementById('processFrame');
+  if(!frame) return;
+  var box = frame.querySelector('.process-scroll');
+  var steps = frame.querySelectorAll('.process-step');
+  var prev = frame.querySelector('.prev'), next = frame.querySelector('.next');
+  function update(){
+    var max = box.scrollWidth - box.clientWidth;
+    var canPrev = box.scrollLeft > 2, canNext = box.scrollLeft < max - 2;
+    var active = document.activeElement;
+    frame.classList.toggle('can-prev', canPrev);
+    frame.classList.toggle('can-next', canNext);
+    prev.disabled = !canPrev;
+    next.disabled = !canNext;
+    if(active === prev && !canPrev) next.focus(); /* no perder el foco del teclado al llegar a un extremo */
+    if(active === next && !canNext) prev.focus();
+  }
+  function move(dir){
+    var step = steps[1].offsetLeft - steps[0].offsetLeft;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollBy({left: dir * step * 2, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  prev.addEventListener('click', function(){ move(-1); });
+  next.addEventListener('click', function(){ move(1); });
+  box.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 
